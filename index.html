@@ -391,6 +391,16 @@ input,select,textarea{border-radius:11px}
 .studio-sheet .linked-summary{font-size:12px;color:var(--muted);margin-top:9px}
 @media(max-width:850px){.studio-entry{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-entry .entry-notes{grid-column:1/-1}.studio-entry .entry-remove{grid-column:2}}
 @media(max-width:520px){.studio-entry-head{align-items:flex-start;flex-direction:column}.studio-entry{grid-template-columns:1fr 1fr}.studio-entry .entry-title{grid-column:1/-1}}
+
+.studio-viewbar{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:12px 0 16px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.studio-view-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.studio-view-buttons button{border:1px solid var(--line);border-radius:20px;padding:8px 13px;background:var(--surface2);color:var(--text);font-weight:700;font-size:12px}
+.studio-view-buttons button.active{background:var(--green);border-color:var(--green);color:white}
+.studio-plan-group{margin:0 0 18px}.studio-plan-group h3{margin:0 0 9px}
+.studio-entry-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--line)}
+.studio-entry-row:last-child{border-bottom:0}.studio-entry-row .entry-main{flex:1;min-width:0}.studio-entry-row .entry-date{font-size:11px;color:var(--muted);white-space:nowrap}
+.studio-entry-row .entry-kind{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--muted)}
+@media(max-width:560px){.studio-viewbar{align-items:stretch;flex-direction:column}.studio-viewbar>.field{width:100%}.studio-entry-row{align-items:flex-start;flex-wrap:wrap}.studio-entry-row .entry-date{white-space:normal}}
 </style>
 </head>
 <body>
@@ -508,6 +518,14 @@ input,select,textarea{border-radius:11px}
   <div class="field full" style="margin-top:12px"><label>Additional notes (optional)</label><textarea id="studioContent" rows="3" placeholder="Extra thoughts or context for this planning sheet."></textarea></div>
 
   <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeStudioComposer()">Cancel</button><button class="btn primary" onclick="savePlannerSheet()">Save sheet</button></div>
+ </div>
+ <div class="studio-viewbar">
+  <div><span class="eyebrow">VIEW YOUR PLANNER</span><div class="studio-view-buttons">
+   <button type="button" class="active" data-studio-view="plans">By plan</button>
+   <button type="button" data-studio-view="schedule">Schedule</button>
+   <button type="button" data-studio-view="list">All entries</button>
+  </div></div>
+  <div class="field"><label for="studioPeriod">Show period</label><select id="studioPeriod"><option value="all">All dates</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option></select></div>
  </div>
  <div class="section-head"><h2 id="studioListTitle">Your planning sheets</h2><span class="muted" id="studioCount"></span></div>
  <div id="studioList" class="grid two"></div>
@@ -1205,16 +1223,55 @@ const studioHints={
  map:'Map out ideas: list actions on the left and use the remaining space for a rough plan, sequence or grid.'
 };
 const studioStarters={"daily": "TODAY'S FOCUS\n\nTOP PRIORITIES\n☐ \n☐ \n☐ \n\nOTHER TASKS\n☐ \n☐ \n☐ \n\nNOTES / REMINDERS\n", "time": "05:00 |\n06:00 |\n07:00 |\n08:00 |\n09:00 |\n10:00 |\n11:00 |\n12:00 |\n13:00 |\n14:00 |\n15:00 |\n16:00 |\n17:00 |\n18:00 |\n19:00 |\n20:00 |\n21:00 |\n22:00 |\n23:00 |\n24:00 |", "weekly": "MONDAY\n☐ \n\nTUESDAY\n☐ \n\nWEDNESDAY\n☐ \n\nTHURSDAY\n☐ \n\nFRIDAY\n☐ \n\nSATURDAY\n☐ \n\nSUNDAY\n☐ ", "monthly": "MONTHLY FOCUS\n\nWEEK 1\n☐ \n☐ \n☐ \n\nWEEK 2\n☐ \n☐ \n☐ \n\nWEEK 3\n☐ \n☐ \n☐ \n\nWEEK 4\n☐ \n☐ \n☐ ", "routine": "ROUTINE / ACTIVITY | MON | TUE | WED | THU | FRI | SAT | SUN\n\n\n\n\n\nNOTES", "record": "MONDAY\n\nTUESDAY\n\nWEDNESDAY\n\nTHURSDAY\n\nFRIDAY\n\nWEEKEND\n\nPRIORITIES FOR NEXT WEEK\n☐ \n☐ \n☐ ", "map": "TODAY'S / THIS WEEK'S FOCUS\n\nACTION LIST\n☐ \n☐ \n☐ \n☐ \n☐ \n\nMAP / GRID / IDEAS\n\n\n\n\n\n"};
+
+let studioViewMode='plans';
+function inStudioPeriod(date,period){
+ if(period==='all')return true;
+ const d=new Date((date||'')+'T00:00:00'),now=new Date();if(!date||isNaN(d))return false;
+ if(period==='today')return date===now.toISOString().slice(0,10);
+ if(period==='month')return d.getFullYear()===now.getFullYear()&&d.getMonth()===now.getMonth();
+ if(period==='week'){const start=new Date(now);start.setDate(now.getDate()-((now.getDay()+6)%7));start.setHours(0,0,0,0);const end=new Date(start);end.setDate(start.getDate()+7);return d>=start&&d<end}
+ return true;
+}
+function studioLinkedEntries(sheet){
+ return (sheet.entryIds||[]).map(id=>data.tasks.find(t=>t.id===id)||data.events.find(e=>e.id===id)).filter(Boolean);
+}
+function studioEntryRow(item,kind){
+ return `<div class="studio-entry-row"><div class="entry-main"><div class="entry-kind">${esc(kind)}</div><strong>${esc(item.title||'Untitled')}</strong><div class="muted" style="font-size:11px">${esc(item.time||'')} ${item.priority?'· '+esc(item.priority):''}</div></div><span class="entry-date">${item.date?dateFmt(item.date):'No date'}</span><button class="icon-btn" onclick="edit('${kind==='Task'?'task':'event'}','${item.id}')">Edit</button></div>`;
+}
 function renderPlannerStudio(){
  const host=$('#studioList');if(!host)return;
+ const period=$('#studioPeriod')?.value||'all';
  const sheets=(data.plannerSheets||[]).slice().filter(x=>studioFilter==='all'||x.type===studioFilter).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
- $('#studioCount').textContent=sheets.length+' sheet'+(sheets.length===1?'':'s');
- $('#studioListTitle').textContent=studioFilter==='all'?'Your planning sheets':studioNames[studioFilter]||'Your planning sheets';
  $$('#studioTabs button').forEach(b=>b.classList.toggle('active',b.dataset.studioFilter===studioFilter));
- host.innerHTML=sheets.length?sheets.map(x=>`<article class="card studio-sheet"><div class="sheet-type">${esc(studioNames[x.type]||'Planning sheet')}</div><div class="section-head" style="margin:5px 0"><h2>${esc(x.title||studioNames[x.type]||'Untitled')}</h2><span class="badge">${x.date?dateFmt(x.date):'Undated'}</span></div>${(x.entryIds||[]).length?`<div class="linked-summary">↗ ${(x.entryIds||[]).length} linked calendar/task entries · shown in your main planner</div>`:`<pre>${esc(x.content||'')}</pre>`}${x.type==='routine'?`<div class="sheet-actions"><button class="btn soft" onclick="checkInRoutine('${x.id}')">✓ Mark done today</button><span class="muted" style="align-self:center">${(x.completedDates||[]).includes(new Date().toISOString().slice(0,10))?'Completed today':'Not checked in today'} · ${(x.completedDates||[]).length} check-ins</span></div>`:''}<div class="sheet-actions"><button class="icon-btn" onclick="editPlannerSheet('${x.id}')">Edit</button><button class="icon-btn" onclick="downloadPlannerSheet('${x.id}')">Download</button><button class="icon-btn" onclick="deletePlannerSheet('${x.id}')">Delete</button></div></article>`).join(''):'<div class="studio-empty full">No sheets here yet. Choose a template above to create your first plan.</div>';
+ $$('[data-studio-view]').forEach(b=>b.classList.toggle('active',b.dataset.studioView===studioViewMode));
+ if(studioViewMode==='plans'){
+  const visible=sheets.filter(x=>inStudioPeriod(x.date,period));
+  $('#studioCount').textContent=visible.length+' plan'+(visible.length===1?'':'s');
+  $('#studioListTitle').textContent=studioFilter==='all'?'Plans by type':studioNames[studioFilter]||'Plans';
+  if(!visible.length){host.innerHTML='<div class="studio-empty full">No plans for this period yet. Create a plan using one of the templates above.</div>';return}
+  const groups=[...new Set(visible.map(x=>x.type))];
+  host.innerHTML=groups.map(type=>`<div class="studio-plan-group full"><h3>${esc(studioNames[type]||'Planning sheets')}</h3><div class="grid two">${visible.filter(x=>x.type===type).map(x=>{
+   const linked=studioLinkedEntries(x),done=linked.filter(v=>v.status==='Completed').length;
+   return `<article class="card studio-sheet"><div class="sheet-type">${esc(studioNames[x.type]||'Planning sheet')}</div><div class="section-head" style="margin:5px 0"><h2>${esc(x.title||studioNames[x.type]||'Untitled')}</h2><span class="badge">${x.date?dateFmt(x.date):'Undated'}</span></div><div class="linked-summary">${linked.length} linked entries · ${done} completed</div>${x.content?`<pre>${esc(x.content)}</pre>`:''}<div class="sheet-actions"><button class="icon-btn" onclick="editPlannerSheet('${x.id}')">Edit plan</button><button class="icon-btn" onclick="showPlanEntries('${x.id}')">View entries</button><button class="icon-btn" onclick="downloadPlannerSheet('${x.id}')">Download</button><button class="icon-btn" onclick="deletePlannerSheet('${x.id}')">Delete</button></div></article>`
+  }).join('')}</div></div>`).join('');
+ }else{
+  let entries=[
+   ...data.tasks.filter(t=>t.date).map(t=>({...t,_kind:'Task'})),
+   ...data.events.filter(e=>e.date).map(e=>({...e,_kind:e.eventType||'Event'}))
+  ].filter(x=>inStudioPeriod(x.date,period)).filter(x=>{
+   if(studioFilter==='all')return true;
+   return (x.sourceSheetId&&sheets.some(s=>s.id===x.sourceSheetId))||sheets.some(s=>(s.entryIds||[]).includes(x.id));
+  }).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+  $('#studioCount').textContent=entries.length+' entr'+(entries.length===1?'y':'ies');
+  $('#studioListTitle').textContent=studioViewMode==='schedule'?'Your schedule':'All planner entries';
+  host.innerHTML=entries.length?`<div class="card full">${entries.map(x=>studioEntryRow(x,x._kind)).join('')}</div>`:'<div class="studio-empty full">No entries for this view. Add entries through a planning template or Quick Add.</div>';
+ }
 }
-
-let studioDraftEntries=[];
+function showPlanEntries(id){
+ const sheet=data.plannerSheets.find(x=>x.id===id);if(!sheet)return;
+ studioViewMode='list';studioFilter=sheet.type;renderPlannerStudio();
+}
 function addStudioEntry(item={}){
  const id='draft-'+Math.random().toString(36).slice(2,9);
  studioDraftEntries.push({draftId:id,kind:item.kind||'Task',title:item.title||'',date:item.date||$('#studioDate').value||new Date().toISOString().slice(0,10),time:item.time||'',priority:item.priority||'Medium',notes:item.notes||'',eventType:item.eventType||'Meeting'});
@@ -1298,6 +1355,8 @@ function downloadPlannerSheet(id){
 }
 
 $$('#studioTabs button').forEach(b=>b.addEventListener('click',()=>{studioFilter=b.dataset.studioFilter;renderPlannerStudio()}));
+$$('[data-studio-view]').forEach(b=>b.addEventListener('click',()=>{studioViewMode=b.dataset.studioView;renderPlannerStudio()}));
+$('#studioPeriod')?.addEventListener('change',renderPlannerStudio);
 
 
 function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderPlanning();renderBudget();renderReports();renderPlannerStudio()}
