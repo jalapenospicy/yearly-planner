@@ -367,6 +367,22 @@ input,select,textarea{border-radius:11px}
 [data-theme="dark"][data-palette="terracotta"]{--bg:#2b211c;--surface:#3a2d26;--surface2:#4b382f;--text:#f1e6dd;--muted:#c4aa99;--line:#5c4437}
 .month-link{border:0;background:var(--surface2);border-radius:14px;padding:12px}
 @media(max-width:650px){.project-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.palette-options{grid-template-columns:1fr}.task-status-buttons{max-width:220px}}
+
+.studio-intro{background:linear-gradient(120deg,var(--surface),var(--green3));margin-bottom:15px}
+.studio-shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.studio-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 0 13px;margin-bottom:8px}
+.studio-tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:20px;padding:8px 13px;font-size:12px;font-weight:700}
+.studio-tabs button.active{background:var(--green);color:white;border-color:var(--green)}
+.studio-template-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 17px}
+.studio-template{display:grid;gap:5px;text-align:left;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);padding:13px;min-height:88px}
+.studio-template b{font-size:13px}.studio-template span{font-size:11px;color:var(--muted);line-height:1.35}
+.studio-sheet{position:relative}.studio-sheet pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:13px;line-height:1.65;color:var(--text);margin:10px 0 0}
+.studio-sheet .sheet-type{font-size:10px;letter-spacing:1px;font-weight:800;color:var(--muted);text-transform:uppercase}
+.studio-sheet .sheet-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.studio-empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
+@media(max-width:850px){.studio-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.studio-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-shortcuts .btn{flex:1}}
+
 </style>
 </head>
 <body>
@@ -376,6 +392,7 @@ input,select,textarea{border-radius:11px}
  <nav class="nav" id="sideNav">
   <button class="active" data-page="dashboard"><span class="ico">⌂</span>Overview</button>
   <button data-page="calendar"><span class="ico">▦</span>Calendar</button>
+  <button data-page="plannerStudio"><span class="ico">▣</span>Planning Studio</button>
   <button data-page="tasks"><span class="ico">✓</span>Tasks</button>
   <button data-page="projects"><span class="ico">▤</span>Projects</button>
   <button data-page="goals"><span class="ico">◎</span>Goals</button>
@@ -440,7 +457,52 @@ input,select,textarea{border-radius:11px}
   </div>
  </section>
 
- <section class="page" id="calendar">
+ 
+<section class="page" id="plannerStudio">
+ <div class="card studio-intro">
+  <div class="eyebrow">SCRIBBLER'S MEMO · DIGITAL EDITION</div>
+  <h2 style="margin:4px 0 6px">Plan it your way.</h2>
+  <p class="muted" style="margin:0">Daily, weekly and monthly sheets, time blocks, routines and weekly reviews — all in one place.</p>
+  <div class="studio-shortcuts">
+   <button class="btn soft" onclick="navigate('tasks')">✓ Open To-do list</button>
+   <button class="btn soft" onclick="navigate('notes')">✎ Open Notes</button>
+   <button class="btn primary" onclick="newPlannerSheet()">＋ New planning sheet</button>
+  </div>
+ </div>
+ <div class="studio-tabs" id="studioTabs">
+  <button class="active" data-studio-filter="all">All sheets</button>
+  <button data-studio-filter="daily">Daily plan</button>
+  <button data-studio-filter="time">Time plan</button>
+  <button data-studio-filter="weekly">Weekly plan</button>
+  <button data-studio-filter="monthly">Monthly plan</button>
+  <button data-studio-filter="routine">Routines</button>
+  <button data-studio-filter="record">Weekly record</button>
+  <button data-studio-filter="map">Map out</button>
+ </div>
+ <div class="studio-template-grid">
+  <button class="studio-template" onclick="newPlannerSheet('daily')"><b>☀ Daily Plan</b><span>Today's focus and a simple checklist</span></button>
+  <button class="studio-template" onclick="newPlannerSheet('time')"><b>◷ Time Plan</b><span>Schedule your day hour by hour</span></button>
+  <button class="studio-template" onclick="newPlannerSheet('weekly')"><b>▦ Weekly Plan</b><span>Plan Monday through Sunday</span></button>
+  <button class="studio-template" onclick="newPlannerSheet('monthly')"><b>✳ Monthly Plan</b><span>Priorities across four weeks</span></button>
+  <button class="studio-template" onclick="newPlannerSheet('routine')"><b>↻ Routines Plan</b><span>Build a repeatable weekly habit</span></button>
+  <button class="studio-template" onclick="newPlannerSheet('record')"><b>▤ Weekly Record</b><span>Review weekdays, weekend and priorities</span></button>
+  <button class="studio-template" onclick="newPlannerSheet('map')"><b>⌗ Map Out</b><span>Pair a short list with a planning grid</span></button>
+ </div>
+ <div class="card" id="studioComposer" style="display:none;margin-bottom:16px">
+  <div class="section-head"><h2 id="studioFormTitle">New planning sheet</h2><button class="icon-btn" onclick="closeStudioComposer()">✕</button></div>
+  <div class="form-grid">
+   <div class="field"><label>Sheet type</label><select id="studioType"><option value="daily">Daily Plan</option><option value="time">Time Plan</option><option value="weekly">Weekly Plan</option><option value="monthly">Monthly Plan</option><option value="routine">Routines Plan</option><option value="record">Weekly Record</option><option value="map">Map Out</option></select></div>
+   <div class="field"><label>Date / starting date</label><input id="studioDate" type="date"></div>
+   <div class="field full"><label>Title</label><input id="studioTitle" placeholder="e.g. Monday focus, December priorities, Morning routine"></div>
+   <div class="field full"><label id="studioContentLabel">Plan details</label><textarea id="studioContent" rows="8" placeholder="Write one item per line. You can edit this sheet anytime."></textarea></div>
+  </div>
+  <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeStudioComposer()">Cancel</button><button class="btn primary" onclick="savePlannerSheet()">Save sheet</button></div>
+ </div>
+ <div class="section-head"><h2 id="studioListTitle">Your planning sheets</h2><span class="muted" id="studioCount"></span></div>
+ <div id="studioList" class="grid two"></div>
+ <div class="card" style="margin-top:16px"><div class="section-head"><div><h2>Quick access</h2><span class="muted">Your existing tasks and notes work alongside these sheets.</span></div></div><div class="studio-shortcuts"><button class="btn" onclick="navigate('tasks')">Open To-do list →</button><button class="btn" onclick="navigate('notes')">Open Notes & jot it down →</button><button class="btn" onclick="navigate('calendar')">Open Calendar →</button></div></div>
+</section>
+<section class="page" id="calendar">
   <div class="card">
    <div class="toolbar"><button class="btn" id="prevMonth">←</button><h2 id="calendarTitle" style="margin:0;flex:1">Month</h2><button class="btn" id="nextMonth">→</button><button class="btn primary" data-add="event">＋ Add event</button></div>
    <div class="calendar" id="calendarGrid"></div>
@@ -566,9 +628,9 @@ input,select,textarea{border-radius:11px}
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='yearlyPlannerTablet_v1';
-const EMPTY_DATA=()=>({tasks:[],events:[],projects:[],goals:[],notes:[],priorities:[],expenses:[],transactions:[],accounts:[],loans:[],preferences:{gentleReminder:'Progress is built in the small things you do consistently.'}});
+const EMPTY_DATA=()=>({tasks:[],events:[],projects:[],goals:[],notes:[],priorities:[],expenses:[],transactions:[],accounts:[],loans:[],plannerSheets:[],preferences:{gentleReminder:'Progress is built in the small things you do consistently.'}});
 let data=load(), currentPage='dashboard', calendarDate=new Date(), editing=null, formType=null;
-['priorities','expenses','transactions','accounts','loans'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
+['priorities','expenses','transactions','accounts','loans','plannerSheets'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
 if(!data.preferences||typeof data.preferences!=='object')data.preferences={};
 if(typeof data.preferences.gentleReminder!=='string')data.preferences.gentleReminder='Progress is built in the small things you do consistently.';
 function load(){try{return JSON.parse(localStorage.getItem(STORE))||EMPTY_DATA()}catch(e){return EMPTY_DATA()}}
@@ -711,7 +773,7 @@ function dateFmt(d){if(!d)return 'No date';return new Date(d+'T00:00:00').toLoca
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
 function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ypTheme',t);$('#themeBtn').textContent=t==='dark'?'☀ Light':'☾ Dark'}
 function setPalette(p){document.documentElement.dataset.palette=p;localStorage.setItem('ypPalette',p);$$('.palette-choice').forEach(b=>b.classList.toggle('active',b.dataset.palette===p))}
-function navigate(page){currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let names={dashboard:['Your year at a glance','A calm space to plan, focus and follow through.'],calendar:['Calendar','See your commitments across the year.'],tasks:['Tasks','Turn plans into clear next actions.'],projects:['Projects','Keep related work organised in one place.'],goals:['Annual goals','Give your year direction and measure progress.'],notes:['Notes & ideas','Keep useful thoughts close at hand.'],planning:['My Day','Your daily agenda.'],budget:['Budget','Track accounts, loans, cash flow, allocations and balances.'],documents:['Document Library',''],reports:['Reports & Analytics','Review progress and export records.'],settings:['Settings & backup','Customise your planner and protect your data.']};$('#pageTitle').textContent=names[page][0];$('#pageSubtitle').textContent=names[page][1];}
+function navigate(page){currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let names={dashboard:['Your year at a glance','A calm space to plan, focus and follow through.'],calendar:['Calendar','See your commitments across the year.'],plannerStudio:['Planning Studio','Daily, weekly, monthly and time-based planning sheets.'],tasks:['Tasks','Turn plans into clear next actions.'],projects:['Projects','Keep related work organised in one place.'],goals:['Annual goals','Give your year direction and measure progress.'],notes:['Notes & ideas','Keep useful thoughts close at hand.'],planning:['My Day','Your daily agenda.'],budget:['Budget','Track accounts, loans, cash flow, allocations and balances.'],documents:['Document Library',''],reports:['Reports & Analytics','Review progress and export records.'],settings:['Settings & backup','Customise your planner and protect your data.']};$('#pageTitle').textContent=names[page][0];$('#pageSubtitle').textContent=names[page][1];}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.goto)));
 function activateOverviewCard(el,action){
@@ -1099,7 +1161,66 @@ $('#budgetPeriod').addEventListener('change',()=>{let custom=$('#budgetPeriod').
 /* Documents section removed from the interface; legacy document data is left untouched. */$('#quarterSelect').addEventListener('change',renderPlanning);
 $('#csvExport').onclick=()=>{const rows=[['Type','Title','Date','Status','Priority'],...data.tasks.map(x=>['Task',x.title,x.date,x.status,x.priority]),...data.events.map(x=>['Event',x.title,x.date,'',''])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='yearly-planner-report.csv';a.click();URL.revokeObjectURL(a.href)};
 
-function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderPlanning();renderBudget();renderReports()}
+
+let studioFilter='all',editingStudioId=null;
+const studioNames={daily:'Daily Plan',time:'Time Plan',weekly:'Weekly Plan',monthly:'Monthly Plan',routine:'Routines Plan',record:'Weekly Record',map:'Map Out'};
+const studioHints={
+ daily:'Today’s focus at the top, followed by your daily checklist. Write one task or intention per line.',
+ time:'Plan your day by time. Example: 05:00 | Wake up, 06:00 | Exercise, 09:00 | Focus work.',
+ weekly:'Plan Monday to Sunday. Use one line per day, or group tasks under each weekday.',
+ monthly:'Set monthly priorities and divide them across Week 1, Week 2, Week 3 and Week 4.',
+ routine:'List the routines you want to repeat. Add frequency or days (e.g. Read 20 minutes — Mon to Fri).',
+ record:'Weekly record: capture Monday to Friday, Weekend and Priorities in one review.',
+ map:'Map out ideas: list actions on the left and use the remaining space for a rough plan, sequence or grid.'
+};
+const studioStarters={"daily": "TODAY'S FOCUS\n\nTOP PRIORITIES\n☐ \n☐ \n☐ \n\nOTHER TASKS\n☐ \n☐ \n☐ \n\nNOTES / REMINDERS\n", "time": "05:00 |\n06:00 |\n07:00 |\n08:00 |\n09:00 |\n10:00 |\n11:00 |\n12:00 |\n13:00 |\n14:00 |\n15:00 |\n16:00 |\n17:00 |\n18:00 |\n19:00 |\n20:00 |\n21:00 |\n22:00 |\n23:00 |\n24:00 |", "weekly": "MONDAY\n☐ \n\nTUESDAY\n☐ \n\nWEDNESDAY\n☐ \n\nTHURSDAY\n☐ \n\nFRIDAY\n☐ \n\nSATURDAY\n☐ \n\nSUNDAY\n☐ ", "monthly": "MONTHLY FOCUS\n\nWEEK 1\n☐ \n☐ \n☐ \n\nWEEK 2\n☐ \n☐ \n☐ \n\nWEEK 3\n☐ \n☐ \n☐ \n\nWEEK 4\n☐ \n☐ \n☐ ", "routine": "ROUTINE / ACTIVITY | MON | TUE | WED | THU | FRI | SAT | SUN\n\n\n\n\n\nNOTES", "record": "MONDAY\n\nTUESDAY\n\nWEDNESDAY\n\nTHURSDAY\n\nFRIDAY\n\nWEEKEND\n\nPRIORITIES FOR NEXT WEEK\n☐ \n☐ \n☐ ", "map": "TODAY'S / THIS WEEK'S FOCUS\n\nACTION LIST\n☐ \n☐ \n☐ \n☐ \n☐ \n\nMAP / GRID / IDEAS\n\n\n\n\n\n"};
+function renderPlannerStudio(){
+ const host=$('#studioList');if(!host)return;
+ const sheets=(data.plannerSheets||[]).slice().filter(x=>studioFilter==='all'||x.type===studioFilter).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ $('#studioCount').textContent=sheets.length+' sheet'+(sheets.length===1?'':'s');
+ $('#studioListTitle').textContent=studioFilter==='all'?'Your planning sheets':studioNames[studioFilter]||'Your planning sheets';
+ $$('#studioTabs button').forEach(b=>b.classList.toggle('active',b.dataset.studioFilter===studioFilter));
+ host.innerHTML=sheets.length?sheets.map(x=>`<article class="card studio-sheet"><div class="sheet-type">${esc(studioNames[x.type]||'Planning sheet')}</div><div class="section-head" style="margin:5px 0"><h2>${esc(x.title||studioNames[x.type]||'Untitled')}</h2><span class="badge">${x.date?dateFmt(x.date):'Undated'}</span></div><pre>${esc(x.content||'')}</pre>${x.type==='routine'?`<div class="sheet-actions"><button class="btn soft" onclick="checkInRoutine('${x.id}')">✓ Mark done today</button><span class="muted" style="align-self:center">${(x.completedDates||[]).includes(new Date().toISOString().slice(0,10))?'Completed today':'Not checked in today'} · ${(x.completedDates||[]).length} check-ins</span></div>`:''}<div class="sheet-actions"><button class="icon-btn" onclick="editPlannerSheet('${x.id}')">Edit</button><button class="icon-btn" onclick="downloadPlannerSheet('${x.id}')">Download</button><button class="icon-btn" onclick="deletePlannerSheet('${x.id}')">Delete</button></div></article>`).join(''):'<div class="studio-empty full">No sheets here yet. Choose a template above to create your first plan.</div>';
+}
+function newPlannerSheet(type='daily'){
+ editingStudioId=null;$('#studioComposer').style.display='block';$('#studioFormTitle').textContent='Create '+(studioNames[type]||'planning sheet');
+ $('#studioType').value=type;$('#studioDate').value=new Date().toISOString().slice(0,10);$('#studioTitle').value='';
+ $('#studioContent').value=studioStarters[type]||'';$('#studioContent').placeholder=studioHints[type]||'Write one item per line.';
+ $('#studioContentLabel').textContent=studioHints[type]||'Plan details';$('#studioComposer').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function closeStudioComposer(){ $('#studioComposer').style.display='none';editingStudioId=null; }
+function savePlannerSheet(){
+ const type=$('#studioType').value,title=$('#studioTitle').value.trim(),content=$('#studioContent').value.trim();
+ if(!title){toast('Please give this sheet a title');$('#studioTitle').focus();return}
+ if(!content){toast('Add some plan details first');$('#studioContent').focus();return}
+ data.plannerSheets=data.plannerSheets||[];
+ const old=data.plannerSheets.find(x=>x.id===editingStudioId);
+ if(old){Object.assign(old,{type,date:$('#studioDate').value,title,content,updatedAt:new Date().toISOString()})}
+ else data.plannerSheets.push({id:uid(),type,date:$('#studioDate').value,title,content,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),completedDates:[]});
+ save();closeStudioComposer();renderPlannerStudio();
+}
+function editPlannerSheet(id){
+ const x=data.plannerSheets.find(v=>v.id===id);if(!x)return;
+ editingStudioId=id;$('#studioComposer').style.display='block';$('#studioFormTitle').textContent='Edit '+(studioNames[x.type]||'sheet');
+ $('#studioType').value=x.type;$('#studioDate').value=x.date||'';$('#studioTitle').value=x.title||'';$('#studioContent').value=x.content||'';
+ $('#studioContentLabel').textContent=studioHints[x.type]||'Plan details';$('#studioComposer').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function deletePlannerSheet(id){if(!confirm('Delete this planning sheet?'))return;data.plannerSheets=data.plannerSheets.filter(x=>x.id!==id);save();renderPlannerStudio()}
+function checkInRoutine(id){
+ const x=data.plannerSheets.find(v=>v.id===id);if(!x)return;
+ const today=new Date().toISOString().slice(0,10);x.completedDates=x.completedDates||[];
+ if(!x.completedDates.includes(today))x.completedDates.push(today);
+ x.updatedAt=new Date().toISOString();save();renderPlannerStudio();
+}
+function downloadPlannerSheet(id){
+ const x=data.plannerSheets.find(v=>v.id===id);if(!x)return;
+ const blob=new Blob([`${x.title}\n${studioNames[x.type]||'Planning sheet'}\nDate: ${x.date||'—'}\n\n${x.content||''}`],{type:'text/plain'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(x.title||'planning-sheet').replace(/[^a-z0-9-_]+/gi,'-')+'.txt';a.click();URL.revokeObjectURL(a.href);
+}
+$$('#studioTabs button').forEach(b=>b.addEventListener('click',()=>{studioFilter=b.dataset.studioFilter;renderPlannerStudio()}));
+$('#studioType')?.addEventListener('change',()=>{$('#studioContent').placeholder=studioHints[$('#studioType').value]||'Write one item per line.';$('#studioContentLabel').textContent=studioHints[$('#studioType').value]||'Plan details'});
+
+function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderPlanning();renderBudget();renderReports();renderPlannerStudio()}
 $('#taskSearch').addEventListener('input',renderTasks);$('#taskFilter').addEventListener('change',renderTasks);$('#taskSort').addEventListener('change',renderTasks);
 $('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
 let yr=$('#overviewYear');for(let y=new Date().getFullYear()-2;y<=new Date().getFullYear()+5;y++)yr.add(new Option(y,y));yr.value=new Date().getFullYear();yr.onchange=renderDashboard;
@@ -1107,7 +1228,7 @@ $('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='da
 $('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:5.5,exported:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearly-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
 $('#importFile').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
- const keys=['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans'];
+ const keys=['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans','plannerSheets'];
  try{
   // Wait until the initial IndexedDB migration/load has completed before importing.
   if(window.plannerStorageReady)await window.plannerStorageReady;
@@ -1140,7 +1261,7 @@ window.__yearlyPlannerBridge = {
  getData:()=>data,
  replaceData:async incoming=>{
   const next={...EMPTY_DATA(),...(incoming||{})};
-  ['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans'].forEach(k=>{if(!Array.isArray(next[k]))next[k]=[]});
+  ['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans','plannerSheets'].forEach(k=>{if(!Array.isArray(next[k]))next[k]=[]});
   data=next;
   renderAll();
   const ok=await persistData();
@@ -1214,7 +1335,7 @@ async function waitForPlannerBridge(timeoutMs = 10000) {
 }
 
 function mergeCollections(localData, cloudData) {
-  const keys = ["tasks","events","projects","goals","notes","priorities","expenses","transactions","accounts","loans"];
+  const keys = ["tasks","events","projects","goals","notes","priorities","expenses","transactions","accounts","loans","plannerSheets"];
   const merged = {...(cloudData || {})};
   for (const key of keys) {
     const cloudItems = Array.isArray(cloudData?.[key]) ? cloudData[key] : [];
