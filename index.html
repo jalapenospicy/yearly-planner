@@ -475,6 +475,16 @@ input,select,textarea{border-radius:11px}
 .preview-paper{border-radius:18px!important;box-shadow:0 8px 22px #22372a12!important;padding:20px!important}
 .preview-paper h3{font-size:22px!important}
 @media(max-width:700px){.studio-hero{align-items:flex-start;flex-direction:column;padding:20px}.studio-add-main{width:100%}.studio-quicktypes{grid-template-columns:repeat(3,1fr)}.studio-quicktypes button{flex-direction:column;gap:4px;padding:10px 5px}.studio-viewbar{align-items:flex-start;flex-direction:column}.studio-head-actions{width:100%;justify-content:flex-end}.studio-drawer-scrim.show{display:block}#studioComposer{border-radius:20px 20px 0 0!important;top:auto;bottom:0;width:100%;height:min(88dvh,780px);max-height:88dvh}}
+
+.studio-display-settings{display:flex;gap:10px;align-items:end}
+.studio-display-settings .field{min-width:125px}
+#studioList .studio-entry-row button{min-width:36px;min-height:36px;font-size:17px;font-weight:900;border-radius:10px}
+#studioList .studio-entry-row button:disabled{opacity:.28;cursor:not-allowed}
+.priority-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:11px 8px;border-bottom:1px solid var(--line)}
+.priority-rank{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);font-weight:900}
+.priority-controls{display:flex;gap:5px}
+.priority-controls button{border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
+@media(max-width:650px){.studio-display-settings{width:100%}.studio-display-settings .field{flex:1;min-width:0}.priority-row{grid-template-columns:30px minmax(0,1fr) auto}.priority-row .priority-controls{grid-column:2/-1;justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -574,7 +584,7 @@ input,select,textarea{border-radius:11px}
   <div class="field full" id="studioNotesField" style="margin-top:12px"><label>Notes / details (optional)</label><textarea id="studioContent" rows="2"></textarea></div>
   <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeStudioComposer()">Cancel</button><button class="btn primary" onclick="savePlannerSheet()">Save</button></div>
  </div>
- <div class="studio-viewbar"><div><span class="eyebrow">YOUR PLANNER</span><div class="studio-view-buttons"><button class="active" data-studio-view="showcase">Visual board</button><button data-studio-view="schedule">Day timeline</button><button data-studio-view="plans">Saved plans</button><button data-studio-view="list">All entries</button><button data-studio-view="todo">Priority board</button></div></div><div class="field"><label>Show</label><select id="studioPeriod"><option value="all">All dates</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option></select></div></div>
+ <div class="studio-viewbar"><div><span class="eyebrow">YOUR PLANNER</span><div class="studio-view-buttons"><button class="active" data-studio-view="showcase">Visual board</button><button data-studio-view="schedule">Day timeline</button><button data-studio-view="plans">Saved plans</button><button data-studio-view="list">All entries</button><button data-studio-view="todo">Priority board</button></div></div><div class="studio-display-settings"><div class="field"><label>Show</label><select id="studioPeriod"><option value="all">All dates</option><option value="today">Today</option><option value="week">This week</option><option value="month">This month</option></select></div><div class="field"><label>Time format</label><select id="studioTimeFormat"><option value="24">24-hour</option><option value="12">12-hour (AM/PM)</option></select></div></div></div>
  <div class="section-head"><div><h2 id="studioListTitle">Your visual planner</h2><span id="studioCount" class="muted"></span></div><div class="studio-head-actions"><button class="btn soft" onclick="exportStudioPreview()">⇩ Export PDF</button><button class="btn primary" onclick="newPlannerSheet('daily')">＋ Add entry</button></div></div>
  <div id="studioList" class="grid two"></div>
 </section>
@@ -1442,9 +1452,18 @@ async function savePlannerSheet(){
 }
 function editPlannerSheet(id){const x=data.plannerSheets.find(v=>v.id===id);if(!x)return;newPlannerSheet(x.type,x.date);editingStudioId=id;$('#studioContent').value=x.content||'';$('#studioFocus').value=x.focus||'';studioDraftEntries=(x.entryIds||[]).map(eid=>{let v=data.tasks.find(t=>t.id===eid)||data.events.find(e=>e.id===eid);return v?{draftId:'draft-'+uid(),kind:data.tasks.includes(v)?'Task':v.eventType||'Event',title:v.title,date:v.date,time:v.time||'',priority:v.priority||'Medium',notes:v.description||''}:null}).filter(Boolean);renderStudioEntryRows();}
 function deletePlannerSheet(id){if(!confirm('Delete this plan? Existing tasks and calendar events will remain.'))return;data.plannerSheets=data.plannerSheets.filter(x=>x.id!==id);save();renderPlannerStudio()}
+
+function getStudioTimeFormat(){return localStorage.getItem('plannerStudioTimeFormat')||'24'}
+function formatStudioTime(value){
+ if(!value)return '—';
+ const m=String(value).match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;
+ let hh=Number(m[1]),mm=m[2];
+ if(getStudioTimeFormat()==='12'){const ap=hh>=12?'PM':'AM';hh=hh%12||12;return `${hh}:${mm} ${ap}`}
+ return `${String(hh).padStart(2,'0')}:${mm}`;
+}
 function studioEntries(){return [...data.tasks.map(x=>({...x,_kind:'Task'})),...data.events.map(x=>({...x,_kind:x.eventType||'Event'}))].filter(x=>x.date).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''))}
 function studioInPeriod(d,p){if(!d)return p==='all';let t=studioToday();if(p==='today')return d===t;if(p==='week')return d>=studioWeekStart(t)&&d<=new Date(new Date(studioWeekStart(t)+'T12:00:00').getTime()+6*86400000).toISOString().slice(0,10);if(p==='month')return d.slice(0,7)===t.slice(0,7);return true}
-function studioRow(x){return `<div class="studio-entry-row"><div class="entry-main"><b>${esc(x.title)}</b><div class="muted">${esc(x._kind||'Task')} · ${esc(x.time||'No time')} · ${esc(x.priority||'')}</div></div><span class="entry-date">${esc(x.date)}</span><button class="icon-btn" onclick="edit('${x._kind==='Task'?'task':'event'}','${x.id}')">Open</button></div>`}
+function studioRow(x){return `<div class="studio-entry-row"><div class="entry-main"><b>${esc(x.title)}</b><div class="muted">${esc(x._kind||'Task')} · ${esc(x.time?formatStudioTime(x.time):'No time')} · ${esc(x.priority||'')}</div></div><span class="entry-date">${esc(x.date)}</span><button class="icon-btn" onclick="edit('${x._kind==='Task'?'task':'event'}','${x.id}')">Open</button></div>`}
 function renderPlannerStudio(){
  const host=$('#studioList');if(!host)return;const period=$('#studioPeriod')?.value||'all',entries=studioEntries().filter(x=>studioInPeriod(x.date,period));
  $$('[data-studio-view]').forEach(b=>b.classList.toggle('active',b.dataset.studioView===studioViewMode));
@@ -1460,14 +1479,34 @@ function renderPlannerStudio(){
   $('#studioListTitle').textContent='Day schedule';let date=$('#studioDate')?.value||studioToday();host.innerHTML=`<div class="card full"><div class="field"><label>Choose day</label><input id="scheduleDate" type="date" value="${date}" onchange="renderTimeDay(this.value)"></div><div id="timeDayBoard"></div></div>`;renderTimeDay(date);return;
  }
  if(studioViewMode==='todo'){
-  const todo=entries.filter(x=>x._kind==='Task').sort((a,b)=>(a.rank||99)-(b.rank||99));$('#studioListTitle').textContent='To Do · arrange by importance';host.innerHTML=`<div class="card full"><p class="muted">Use the arrows to move tasks from most important to least important.</p>${todo.map((x,i)=>`<div class="studio-entry-row"><b>${i+1}. ${esc(x.title)}</b><span>${esc(x.priority||'Medium')}</span><button class="icon-btn" onclick="moveTodo('${x.id}',-1)">↑</button><button class="icon-btn" onclick="moveTodo('${x.id}',1)">↓</button></div>`).join('')||'No tasks in this period.'}</div>`;return;
+  const todo=data.tasks.filter(x=>x.date&&studioInPeriod(x.date,period)).slice().sort((a,b)=>(Number.isFinite(a.rank)?a.rank:999999)-(Number.isFinite(b.rank)?b.rank:999999)||(a.date||'').localeCompare(b.date||''));
+  $('#studioListTitle').textContent='To Do · arrange by importance';$('#studioCount').textContent=todo.length+' tasks';
+  host.innerHTML=`<div class="card full"><p class="muted">Move tasks up or down to set your own order. Your changes are saved automatically.</p>${todo.map((x,i)=>`<div class="priority-row"><span class="priority-rank">${i+1}</span><div><b>${esc(x.title)}</b><div class="muted">${esc(x.date)} · ${esc(x.priority||'Medium')} · ${esc(x.status||'Not Started')}</div></div><span class="badge">${esc(x.priority||'Medium')}</span><div class="priority-controls"><button class="icon-btn" aria-label="Move up" title="Move up" ${i===0?'disabled':''} onclick="moveTodo('${x.id}',-1)">↑</button><button class="icon-btn" aria-label="Move down" title="Move down" ${i===todo.length-1?'disabled':''} onclick="moveTodo('${x.id}',1)">↓</button></div></div>`).join('')||'<div class="studio-empty">No tasks in this period. Add a task to start your priority list.</div>'}</div>`;return;
  }
  const sheets=(data.plannerSheets||[]).filter(x=>studioInPeriod(x.date,period));$('#studioListTitle').textContent='Your plans';$('#studioCount').textContent=sheets.length+' plans';
  host.innerHTML=sheets.map(x=>`<div class="card studio-sheet"><div class="sheet-type">${esc(x.type)}</div><h3>${esc(x.title)}</h3><p class="muted">${esc(x.date||'')}</p>${x.focus?`<div class="preview-focus"><b>Focus</b>${esc(x.focus)}</div>`:''}<p>${esc(x.content||'')}</p><div class="sheet-actions"><button class="icon-btn" onclick="editPlannerSheet('${x.id}')">Edit</button><button class="icon-btn" onclick="deletePlannerSheet('${x.id}')">Delete</button></div></div>`).join('')||'<div class="studio-empty full">No plans saved yet.</div>';
 }
-function renderTimeDay(date){let host=$('#timeDayBoard');if(!host)return;let es=studioEntries().filter(x=>x.date===date);host.innerHTML=Array.from({length:20},(_,i)=>{let hr=i+5,key=String(hr).padStart(2,'0')+':00',items=es.filter(x=>(x.time||'').slice(0,2)===String(hr).padStart(2,'0'));return `<div class="preview-hour"><time>${key}</time><div>${items.map(x=>`<div class="preview-line">${esc(x.title)} <small>${esc(x._kind)}</small></div>`).join('')}<button class="icon-btn" onclick="newTimeEntry('${date}','${key}')">＋ Add</button></div></div>`}).join('')}
+
+function renderTimeDay(date){
+ let host=$('#timeDayBoard');if(!host)return;
+ const es=studioEntries().filter(x=>x.date===date);
+ host.innerHTML=Array.from({length:20},(_,i)=>{
+  let hr=i+5,key=String(hr).padStart(2,'0')+':00',items=es.filter(x=>(x.time||'').slice(0,2)===String(hr).padStart(2,'0'));
+  return `<div class="preview-hour"><time>${formatStudioTime(key)}</time><div>${items.map(x=>`<div class="preview-line">${esc(x.title)} <small>${esc(x._kind)}</small></div>`).join('')}<button class="icon-btn" onclick="newTimeEntry('${date}','${key}')">＋ Add</button></div></div>`;
+ }).join('');
+}
 function newTimeEntry(date,time){newPlannerSheet('time',date);studioDraftEntries=[];addStudioEntry({date,time});renderStudioEntryRows()}
-function moveTodo(id,dir){let a=studioEntries().filter(x=>x._kind==='Task').sort((x,y)=>(x.rank||99)-(y.rank||99)),i=a.findIndex(x=>x.id===id),j=i+dir;if(j<0||j>=a.length)return;let r=a[i].rank||i+1;a[i].rank=a[j].rank||j+1;a[j].rank=r;save();studioViewMode='todo';renderPlannerStudio()}
+async function moveTodo(id,dir){
+ const period=$('#studioPeriod')?.value||'all';
+ const ordered=data.tasks.filter(x=>x.date&&studioInPeriod(x.date,period)).slice().sort((a,b)=>(Number.isFinite(a.rank)?a.rank:999999)-(Number.isFinite(b.rank)?b.rank:999999)||(a.date||'').localeCompare(b.date||''));
+ const i=ordered.findIndex(x=>String(x.id)===String(id)),j=i+dir;
+ if(i<0||j<0||j>=ordered.length)return;
+ // Mutate the original task objects, not cloned display rows.
+ const current=ordered[i],target=ordered[j],temp=current.rank;
+ current.rank=Number.isFinite(target.rank)?target.rank:j+1;
+ target.rank=Number.isFinite(temp)?temp:i+1;
+ try{await save();studioViewMode='todo';renderPlannerStudio();}catch(err){console.error('Priority reorder failed',err);toast('Could not save the new priority order.')}
+}
 function studioVisualCards(entries){let today=studioToday(),week=entries.filter(x=>x.date>=studioWeekStart(today)&&x.date<=new Date(new Date(studioWeekStart(today)+'T12:00:00').getTime()+6*86400000).toISOString().slice(0,10));return `<div class="preview-paper"><h3>Daily Plan</h3><div class="preview-sub">${today}</div>${entries.filter(x=>x.date===today).map(x=>`<div class="preview-line">□ ${esc(x.time||'')} ${esc(x.title)}</div>`).join('')||'No entries today'}</div><div class="preview-paper"><h3>Weekly Plan</h3><div class="preview-days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i)=>{let dt=new Date(studioWeekStart(today)+'T12:00:00');dt.setDate(dt.getDate()+i);let ds=dt.toISOString().slice(0,10);return `<div class="preview-day"><b>${d}</b>${week.filter(x=>x.date===ds).map(x=>`<span>${esc(x.title)}</span>`).join('')}</div>`}).join('')}</div></div><div class="preview-paper"><h3>Priority list</h3>${entries.filter(x=>x._kind==='Task').sort((a,b)=>(a.rank||99)-(b.rank||99)).slice(0,10).map((x,i)=>`<div class="preview-line">${i+1}. ${esc(x.title)} · ${esc(x.priority||'')}</div>`).join('')}</div><div class="preview-paper"><h3>Completion</h3><div class="preview-focus">${entries.filter(x=>x.status==='Completed').length} completed of ${entries.length} scheduled entries</div></div>`}
 function exportStudioPreview(){let html=`<html><head><title>Planner visual preview</title><style>body{font:14px Arial;padding:24px;color:#26372d}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.paper{border:1px solid #aaa;padding:18px;min-height:190px;border-radius:8px}h2{margin-top:0}li{margin:7px 0}</style></head><body><h2>Yearly Planner · Visual overview</h2><div class="grid">${studioVisualCards(studioEntries()).replaceAll('preview-paper','paper')}</div><script>window.onload=()=>window.print()<\/script></body></html>`;let w=window.open('','_blank');if(!w){toast('Allow pop-ups to export PDF');return}w.document.write(html);w.document.close()}
 function checkInRoutine(id){
@@ -1486,6 +1525,8 @@ function downloadPlannerSheet(id){
 
 $$('[data-studio-view]').forEach(b=>b.addEventListener('click',()=>{studioViewMode=b.dataset.studioView;renderPlannerStudio()}));
 $('#studioPeriod')?.addEventListener('change',renderPlannerStudio);
+ const timeFormatSelect=$('#studioTimeFormat');if(timeFormatSelect){timeFormatSelect.value=getStudioTimeFormat();timeFormatSelect.addEventListener('change',()=>{localStorage.setItem('plannerStudioTimeFormat',timeFormatSelect.value);renderPlannerStudio();if($('#scheduleDate'))renderTimeDay($('#scheduleDate').value);});}
+
 
 
 function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderPlanning();renderBudget();renderReports();renderPlannerStudio()}
