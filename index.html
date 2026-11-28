@@ -383,6 +383,14 @@ input,select,textarea{border-radius:11px}
 @media(max-width:850px){.studio-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.studio-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-shortcuts .btn{flex:1}}
 
+
+.studio-entry-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 10px}.studio-entry-head h3{margin:0}.studio-entry-head p{font-size:12px;margin:4px 0 0}
+.studio-entry{display:grid;grid-template-columns:1.3fr .85fr .8fr .8fr .8fr auto;gap:8px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface2);margin-bottom:9px}
+.studio-entry .field{min-width:0}.studio-entry label{font-size:11px}.studio-entry input,.studio-entry select{min-width:0;width:100%}.studio-entry .entry-remove{height:42px}
+.studio-entry .entry-notes{grid-column:1/-2}
+.studio-sheet .linked-summary{font-size:12px;color:var(--muted);margin-top:9px}
+@media(max-width:850px){.studio-entry{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-entry .entry-notes{grid-column:1/-1}.studio-entry .entry-remove{grid-column:2}}
+@media(max-width:520px){.studio-entry-head{align-items:flex-start;flex-direction:column}.studio-entry{grid-template-columns:1fr 1fr}.studio-entry .entry-title{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -494,8 +502,11 @@ input,select,textarea{border-radius:11px}
    <div class="field"><label>Sheet type</label><select id="studioType"><option value="daily">Daily Plan</option><option value="time">Time Plan</option><option value="weekly">Weekly Plan</option><option value="monthly">Monthly Plan</option><option value="routine">Routines Plan</option><option value="record">Weekly Record</option><option value="map">Map Out</option></select></div>
    <div class="field"><label>Date / starting date</label><input id="studioDate" type="date"></div>
    <div class="field full"><label>Title</label><input id="studioTitle" placeholder="e.g. Monday focus, December priorities, Morning routine"></div>
-   <div class="field full"><label id="studioContentLabel">Plan details</label><textarea id="studioContent" rows="8" placeholder="Write one item per line. You can edit this sheet anytime."></textarea></div>
   </div>
+  <div class="studio-entry-head"><div><h3>Plan entries</h3><p class="muted">Add real tasks, meetings, events or reminders. Saved entries will appear in your Calendar, Tasks and Overview automatically.</p></div><button type="button" class="btn primary" onclick="addStudioEntry()">＋ Add entry</button></div>
+  <div id="studioEntryList" class="studio-entry-list"></div>
+  <div class="field full" style="margin-top:12px"><label>Additional notes (optional)</label><textarea id="studioContent" rows="3" placeholder="Extra thoughts or context for this planning sheet."></textarea></div>
+
   <div class="actions" style="justify-content:flex-end;margin-top:12px"><button class="btn" onclick="closeStudioComposer()">Cancel</button><button class="btn primary" onclick="savePlannerSheet()">Save sheet</button></div>
  </div>
  <div class="section-head"><h2 id="studioListTitle">Your planning sheets</h2><span class="muted" id="studioCount"></span></div>
@@ -991,7 +1002,27 @@ window.downloadNote=id=>{
  const blob=new Blob([body],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download=(n.title||'planner-note').replace(/[^a-z0-9-_ ]/gi,'').trim().replace(/\s+/g,'-')+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-function renderCalendar(){let y=calendarDate.getFullYear(),m=calendarDate.getMonth();$('#calendarTitle').textContent=calendarDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=new Date().toISOString().slice(0,10);let names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let html=names.map(n=>`<div class="dayname">${n}</div>`).join('');for(let i=0;i<offset;i++)html+='<div></div>';for(let d=1;d<=days;d++){let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,events=data.events.filter(e=>e.date===ds);html+=`<div class="day ${ds===today?'today':''}" onclick="openEventForDate('${ds}')"><div class="daynum">${d}</div>${events.slice(0,2).map(e=>`<span class="day-event">${esc(e.title)}</span>`).join('')}${events.length>2?`<small>+${events.length-2} more</small>`:''}</div>`}$('#calendarGrid').innerHTML=html;let list=[...data.events].sort((a,b)=>(a.date||'').localeCompare(b.date||''));$('#eventCount').textContent=list.length+' events';$('#eventList').innerHTML=list.length?list.map(e=>`<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${dateFmt(e.date)} · ${esc(e.eventType||'Event')} ${e.time?'· '+esc(e.time):''} ${e.location?'· '+esc(e.location):''}</div></div><div class="row-actions"><button class="icon-btn" onclick="edit('event','${e.id}')">Edit</button><button class="icon-btn" onclick="remove('event','${e.id}')">×</button></div></div>`).join(''):'<div class="empty">No events added yet.</div>'}
+function renderCalendar(){
+ let y=calendarDate.getFullYear(),m=calendarDate.getMonth();
+ $('#calendarTitle').textContent=calendarDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ let first=new Date(y,m,1),offset=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=new Date().toISOString().slice(0,10);
+ let names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ let out=names.map(n=>`<div class="dayname">${n}</div>`).join('');
+ for(let i=0;i<offset;i++)out+='<div></div>';
+ for(let d=1;d<=days;d++){
+  let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  let ev=data.events.filter(e=>e.date===ds),ts=data.tasks.filter(t=>t.date===ds&&t.status!=='Completed');
+  let items=[...ev.map(e=>({title:e.title,kind:e.eventType||'Event'})),...ts.map(t=>({title:t.title,kind:'Task'}))];
+  out+=`<div class="day ${ds===today?'today':''}" onclick="openEventForDate('${ds}')"><div class="daynum">${d}</div>${items.slice(0,3).map(x=>`<span class="day-event" title="${esc(x.kind)}: ${esc(x.title)}">${x.kind==='Task'?'✓ ':''}${esc(x.title)}</span>`).join('')}${items.length>3?`<small>+${items.length-3} more</small>`:''}</div>`;
+ }
+ $('#calendarGrid').innerHTML=out;
+ let list=[
+  ...data.events.map(e=>({...e,_kind:e.eventType||'Event',_source:'event'})),
+  ...data.tasks.filter(t=>t.date&&t.status!=='Completed').map(t=>({...t,_kind:'Task',_source:'task'}))
+ ].sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.time||'').localeCompare(b.time||''));
+ $('#eventCount').textContent=list.length+' items';
+ $('#eventList').innerHTML=list.length?list.map(e=>`<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${dateFmt(e.date)} · ${esc(e._kind)} ${e.time?'· '+esc(e.time):''} ${e.location?'· '+esc(e.location):''}</div></div><div class="row-actions"><button class="icon-btn" onclick="edit('${e._source}','${e.id}')">Edit</button>${e._source==='task'?`<button class="icon-btn" onclick="navigate('tasks')">View task</button>`:`<button class="icon-btn" onclick="remove('event','${e.id}')">×</button>`}</div></div>`).join(''):'<div class="empty">No tasks or events scheduled yet.</div>';
+}
 window.openEventForDate=d=>{
  showQuickAdd();
  $('#modalEyebrow').textContent='ADD TO '+dateFmt(d).toUpperCase();
@@ -1180,32 +1211,79 @@ function renderPlannerStudio(){
  $('#studioCount').textContent=sheets.length+' sheet'+(sheets.length===1?'':'s');
  $('#studioListTitle').textContent=studioFilter==='all'?'Your planning sheets':studioNames[studioFilter]||'Your planning sheets';
  $$('#studioTabs button').forEach(b=>b.classList.toggle('active',b.dataset.studioFilter===studioFilter));
- host.innerHTML=sheets.length?sheets.map(x=>`<article class="card studio-sheet"><div class="sheet-type">${esc(studioNames[x.type]||'Planning sheet')}</div><div class="section-head" style="margin:5px 0"><h2>${esc(x.title||studioNames[x.type]||'Untitled')}</h2><span class="badge">${x.date?dateFmt(x.date):'Undated'}</span></div><pre>${esc(x.content||'')}</pre>${x.type==='routine'?`<div class="sheet-actions"><button class="btn soft" onclick="checkInRoutine('${x.id}')">✓ Mark done today</button><span class="muted" style="align-self:center">${(x.completedDates||[]).includes(new Date().toISOString().slice(0,10))?'Completed today':'Not checked in today'} · ${(x.completedDates||[]).length} check-ins</span></div>`:''}<div class="sheet-actions"><button class="icon-btn" onclick="editPlannerSheet('${x.id}')">Edit</button><button class="icon-btn" onclick="downloadPlannerSheet('${x.id}')">Download</button><button class="icon-btn" onclick="deletePlannerSheet('${x.id}')">Delete</button></div></article>`).join(''):'<div class="studio-empty full">No sheets here yet. Choose a template above to create your first plan.</div>';
+ host.innerHTML=sheets.length?sheets.map(x=>`<article class="card studio-sheet"><div class="sheet-type">${esc(studioNames[x.type]||'Planning sheet')}</div><div class="section-head" style="margin:5px 0"><h2>${esc(x.title||studioNames[x.type]||'Untitled')}</h2><span class="badge">${x.date?dateFmt(x.date):'Undated'}</span></div>${(x.entryIds||[]).length?`<div class="linked-summary">↗ ${(x.entryIds||[]).length} linked calendar/task entries · shown in your main planner</div>`:`<pre>${esc(x.content||'')}</pre>`}${x.type==='routine'?`<div class="sheet-actions"><button class="btn soft" onclick="checkInRoutine('${x.id}')">✓ Mark done today</button><span class="muted" style="align-self:center">${(x.completedDates||[]).includes(new Date().toISOString().slice(0,10))?'Completed today':'Not checked in today'} · ${(x.completedDates||[]).length} check-ins</span></div>`:''}<div class="sheet-actions"><button class="icon-btn" onclick="editPlannerSheet('${x.id}')">Edit</button><button class="icon-btn" onclick="downloadPlannerSheet('${x.id}')">Download</button><button class="icon-btn" onclick="deletePlannerSheet('${x.id}')">Delete</button></div></article>`).join(''):'<div class="studio-empty full">No sheets here yet. Choose a template above to create your first plan.</div>';
 }
+
+let studioDraftEntries=[];
+function addStudioEntry(item={}){
+ const id='draft-'+Math.random().toString(36).slice(2,9);
+ studioDraftEntries.push({draftId:id,kind:item.kind||'Task',title:item.title||'',date:item.date||$('#studioDate').value||new Date().toISOString().slice(0,10),time:item.time||'',priority:item.priority||'Medium',notes:item.notes||'',eventType:item.eventType||'Meeting'});
+ renderStudioEntryRows();
+}
+function renderStudioEntryRows(){
+ const host=$('#studioEntryList');if(!host)return;
+ host.innerHTML=studioDraftEntries.length?studioDraftEntries.map((x,i)=>`<div class="studio-entry" data-draft="${x.draftId}">
+ <div class="field entry-title"><label>What needs doing?</label><input data-k="title" value="${esc(x.title)}" placeholder="Entry title"></div>
+ <div class="field"><label>Type</label><select data-k="kind"><option ${x.kind==='Task'?'selected':''}>Task</option><option ${x.kind==='Meeting'?'selected':''}>Meeting</option><option ${x.kind==='Event'?'selected':''}>Event</option><option ${x.kind==='Reminder'?'selected':''}>Reminder</option><option ${x.kind==='Deadline'?'selected':''}>Deadline</option></select></div>
+ <div class="field"><label>Date</label><input data-k="date" type="date" value="${esc(x.date)}"></div>
+ <div class="field"><label>Time</label><input data-k="time" type="time" value="${esc(x.time)}"></div>
+ <div class="field"><label>Priority</label><select data-k="priority"><option ${x.priority==='Low'?'selected':''}>Low</option><option ${x.priority==='Medium'?'selected':''}>Medium</option><option ${x.priority==='High'?'selected':''}>High</option><option ${x.priority==='Critical'?'selected':''}>Critical</option></select></div>
+ <button type="button" class="icon-btn entry-remove" onclick="removeStudioEntry('${x.draftId}')" aria-label="Remove entry">✕</button>
+ <div class="field entry-notes"><label>Details / location (optional)</label><input data-k="notes" value="${esc(x.notes)}" placeholder="Description, location or preparation notes"></div>
+ </div>`).join(''):'<div class="studio-empty">No entries yet. Select “Add entry” to add a task, meeting, event or reminder.</div>';
+ host.querySelectorAll('.studio-entry').forEach(row=>row.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{const x=studioDraftEntries.find(v=>v.draftId===row.dataset.draft);if(x)x[el.dataset.k]=el.value;})));
+}
+function removeStudioEntry(id){studioDraftEntries=studioDraftEntries.filter(x=>x.draftId!==id);renderStudioEntryRows()}
 function newPlannerSheet(type='daily'){
- editingStudioId=null;$('#studioComposer').style.display='block';$('#studioFormTitle').textContent='Create '+(studioNames[type]||'planning sheet');
+ editingStudioId=null;studioDraftEntries=[];$('#studioComposer').style.display='block';$('#studioFormTitle').textContent='Create '+(studioNames[type]||'planning sheet');
  $('#studioType').value=type;$('#studioDate').value=new Date().toISOString().slice(0,10);$('#studioTitle').value='';
- $('#studioContent').value=studioStarters[type]||'';$('#studioContent').placeholder=studioHints[type]||'Write one item per line.';
- $('#studioContentLabel').textContent=studioHints[type]||'Plan details';$('#studioComposer').scrollIntoView({behavior:'smooth',block:'start'});
+ $('#studioContent').value='';renderStudioEntryRows();addStudioEntry();
+ $('#studioComposer').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function closeStudioComposer(){ $('#studioComposer').style.display='none';editingStudioId=null; }
-function savePlannerSheet(){
+async function savePlannerSheet(){
  const type=$('#studioType').value,title=$('#studioTitle').value.trim(),content=$('#studioContent').value.trim();
+ studioDraftEntries=studioDraftEntries.map(x=>({...x}));
  if(!title){toast('Please give this sheet a title');$('#studioTitle').focus();return}
- if(!content){toast('Add some plan details first');$('#studioContent').focus();return}
- data.plannerSheets=data.plannerSheets||[];
+ const valid=studioDraftEntries.filter(x=>x.title.trim()&&x.date);
+ if(studioDraftEntries.some(x=>!x.title.trim())){toast('Please complete or remove each blank entry');return}
  const old=data.plannerSheets.find(x=>x.id===editingStudioId);
- if(old){Object.assign(old,{type,date:$('#studioDate').value,title,content,updatedAt:new Date().toISOString()})}
- else data.plannerSheets.push({id:uid(),type,date:$('#studioDate').value,title,content,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),completedDates:[]});
- save();closeStudioComposer();renderPlannerStudio();
+ const sheetId=old?.id||uid(),entryIds=[];
+ for(const item of valid){
+  if(item.kind==='Task'){
+   const existing=old?.entryIds?.map(id=>data.tasks.find(t=>t.id===id)).find(t=>t&&t.title===item.title&&t.date===item.date);
+   const rec={id:existing?.id||uid(),title:item.title.trim(),date:item.date,priority:item.priority,status:existing?.status||'Not Started',category:'General',description:item.notes,sourceSheetId:sheetId};
+   if(existing)Object.assign(existing,rec);else data.tasks.push(rec);
+   entryIds.push(rec.id);
+  }else{
+   const existing=old?.entryIds?.map(id=>data.events.find(e=>e.id===id)).find(e=>e&&e.title===item.title&&e.date===item.date);
+   const eventType=item.kind==='Meeting'?'Meeting':item.kind==='Deadline'?'Deadline':item.kind==='Reminder'?'Reminder':'Event';
+   const rec={id:existing?.id||uid(),title:item.title.trim(),date:item.date,eventType,time:item.time,description:item.notes,sourceSheetId:sheetId};
+   if(existing)Object.assign(existing,rec);else data.events.push(rec);
+   entryIds.push(rec.id);
+  }
+ }
+ const rec={id:sheetId,type,date:$('#studioDate').value,title,content,entryIds,createdAt:old?.createdAt||new Date().toISOString(),updatedAt:new Date().toISOString(),completedDates:old?.completedDates||[]};
+ if(old)Object.assign(old,rec);else{data.plannerSheets=data.plannerSheets||[];data.plannerSheets.push(rec)}
+ const ok=await save();closeStudioComposer();renderPlannerStudio();
+ if(ok)toast(valid.length+' entries added to your planner');
 }
 function editPlannerSheet(id){
  const x=data.plannerSheets.find(v=>v.id===id);if(!x)return;
- editingStudioId=id;$('#studioComposer').style.display='block';$('#studioFormTitle').textContent='Edit '+(studioNames[x.type]||'sheet');
+ editingStudioId=id;studioDraftEntries=[];
+ (x.entryIds||[]).forEach(eid=>{
+  const t=data.tasks.find(v=>v.id===eid),e=data.events.find(v=>v.id===eid),v=t||e;if(!v)return;
+  studioDraftEntries.push({draftId:'draft-'+Math.random().toString(36).slice(2,9),kind:t?'Task':(e.eventType==='Meeting'?'Meeting':e.eventType==='Deadline'?'Deadline':e.eventType==='Reminder'?'Reminder':'Event'),title:v.title,date:v.date,time:v.time||'',priority:v.priority||'Medium',notes:v.description||''});
+ });
+ $('#studioComposer').style.display='block';$('#studioFormTitle').textContent='Edit '+(studioNames[x.type]||'sheet');
  $('#studioType').value=x.type;$('#studioDate').value=x.date||'';$('#studioTitle').value=x.title||'';$('#studioContent').value=x.content||'';
- $('#studioContentLabel').textContent=studioHints[x.type]||'Plan details';$('#studioComposer').scrollIntoView({behavior:'smooth',block:'start'});
+ renderStudioEntryRows();if(!studioDraftEntries.length)addStudioEntry();
+ $('#studioComposer').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function deletePlannerSheet(id){if(!confirm('Delete this planning sheet?'))return;data.plannerSheets=data.plannerSheets.filter(x=>x.id!==id);save();renderPlannerStudio()}
+function deletePlannerSheet(id){
+ if(!confirm('Delete this planning sheet? Its linked tasks and calendar entries will remain in your planner.'))return;
+ data.plannerSheets=data.plannerSheets.filter(x=>x.id!==id);save();renderPlannerStudio();
+}
 function checkInRoutine(id){
  const x=data.plannerSheets.find(v=>v.id===id);if(!x)return;
  const today=new Date().toISOString().slice(0,10);x.completedDates=x.completedDates||[];
@@ -1214,11 +1292,13 @@ function checkInRoutine(id){
 }
 function downloadPlannerSheet(id){
  const x=data.plannerSheets.find(v=>v.id===id);if(!x)return;
- const blob=new Blob([`${x.title}\n${studioNames[x.type]||'Planning sheet'}\nDate: ${x.date||'—'}\n\n${x.content||''}`],{type:'text/plain'});
+ const linked=(x.entryIds||[]).map(eid=>data.tasks.find(t=>t.id===eid)||data.events.find(e=>e.id===eid)).filter(Boolean).map(v=>`${v.date||''} ${v.time||''} ${v.title}`).join('\n');
+ const blob=new Blob([`${x.title}\n${studioNames[x.type]||'Planning sheet'}\nDate: ${x.date||'—'}\n\n${linked}\n\n${x.content||''}`],{type:'text/plain'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(x.title||'planning-sheet').replace(/[^a-z0-9-_]+/gi,'-')+'.txt';a.click();URL.revokeObjectURL(a.href);
 }
+
 $$('#studioTabs button').forEach(b=>b.addEventListener('click',()=>{studioFilter=b.dataset.studioFilter;renderPlannerStudio()}));
-$('#studioType')?.addEventListener('change',()=>{$('#studioContent').placeholder=studioHints[$('#studioType').value]||'Write one item per line.';$('#studioContentLabel').textContent=studioHints[$('#studioType').value]||'Plan details'});
+
 
 function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderPlanning();renderBudget();renderReports();renderPlannerStudio()}
 $('#taskSearch').addEventListener('input',renderTasks);$('#taskFilter').addEventListener('change',renderTasks);$('#taskSort').addEventListener('change',renderTasks);
