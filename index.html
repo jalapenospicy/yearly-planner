@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#aaa6d5">
-<title>Yearly Planner — V22</title>
+<title>Yearly Planner — V22.1</title>
 <style>
 :root{
  --bg:#f4f1e8;--surface:#fffdf7;--surface2:#ebe6d8;--text:#26382d;--muted:#718074;
@@ -612,6 +612,43 @@ input,select,textarea{border:1px solid var(--line);border-radius:13px;background
 @media(max-width:700px){.app{display:block}.sidebar{display:none}.achievement-row{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement:last-child{grid-column:span 2}.planner-game-panel{padding:16px}.game-head h2{font-size:16px}.task-current-status{flex-wrap:wrap}.task-current-status small{width:100%;margin-left:15px}.day{min-height:60px}}
 @media(min-width:701px) and (max-width:1000px){.app{grid-template-columns:68px minmax(0,1fr)}.achievement-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
+
+/* V22.1 — cohesive workspace and interaction refinement */
+:root{--bg:#f4f3fb;--surface:#fff;--surface2:#f0eff8;--text:#29263f;--muted:#77748f;--green:#40315f;--green2:#8982c4;--green3:#e9e7fb;--brown:#aaa0d5;--brown2:#c9c4ed;--line:#e4e1f0;--shadow:0 8px 26px rgba(57,48,99,.055);--lime:#c7f36a}
+[data-theme="dark"]{--bg:#1c1a2a;--surface:#27243a;--surface2:#343149;--text:#f3f0ff;--muted:#aaa5c2;--green:#ddd6ff;--green2:#a69be6;--green3:#403b5c;--brown:#c5b7ef;--brown2:#8176b5;--line:#45405e;--shadow:0 9px 26px rgba(0,0,0,.22)}
+html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 90% -10%,rgba(174,168,224,.16),transparent 34%),var(--bg);font-size:14px;line-height:1.5;letter-spacing:0}
+.app{grid-template-columns:232px minmax(0,1fr);transition:grid-template-columns .22s ease}
+.sidebar{position:sticky;top:0;height:100vh;min-height:620px;align-items:stretch;padding:22px 14px;background:linear-gradient(180deg,#aaa6d5 0%,#9691c6 100%);gap:15px}
+.brand{width:auto;text-align:left;padding:5px 12px 18px;border-bottom:1px solid #ffffff55}
+.brand strong{font-size:18px;letter-spacing:-.45px;font-weight:800;display:block}.brand strong:after{content:none}.brand span{display:block;font-size:10px;letter-spacing:.3px;text-transform:none;opacity:.82;margin-top:3px}
+.nav{gap:4px;margin-top:0}.nav button{justify-content:flex-start;min-height:43px;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:650;color:#fff;gap:11px;transition:background .16s,transform .16s}
+.nav button .ico{width:20px;font-size:16px}.nav button.active{background:#4a3a68;box-shadow:0 5px 14px #50436b28;color:#fff}.nav button:hover{transform:translateX(2px);background:#ffffff24}
+.sidebar-note{display:block;margin-top:auto;padding:12px;background:#ffffff1c;border:1px solid #ffffff25;border-radius:13px;font-size:11px;line-height:1.55;color:#fff}
+main{max-width:1800px;padding:24px clamp(16px,2.7vw,42px) 52px}
+.topbar{position:sticky;top:0;z-index:4;margin:0 -8px 22px;padding:10px 8px 14px;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 72%,transparent)}
+.topbar h1{font-size:clamp(23px,2.2vw,30px);font-weight:800;letter-spacing:-1px}.subtitle{font-size:12px;margin-top:2px}
+.actions{align-items:center;gap:7px}.btn{min-height:40px;padding:9px 15px;border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:700;box-shadow:none;transition:transform .16s,box-shadow .16s,background .16s}.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(62,51,100,.10)}.btn.primary{background:#45355f;border-color:#45355f;color:#fff}.workspace-toggle{width:40px;padding:0;font-size:17px}
+.cloud-overview{border:1px solid var(--line);border-radius:17px;box-shadow:none;background:var(--surface);padding:13px 15px;margin-bottom:22px}
+.cloud-metric{border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:9px 11px}.cloud-actions .btn{min-height:35px}
+.page{animation:workspaceEnter .2s ease both}.page.active{min-width:0}@keyframes workspaceEnter{from{opacity:.65;transform:translateY(3px)}to{opacity:1;transform:none}}
+.card,.surface-panel,.quick-launch,.task-card,.month,.day,.doc-card{border:1px solid var(--line);box-shadow:0 4px 16px rgba(65,56,105,.035)}.card{border-radius:17px;padding:clamp(14px,1.5vw,20px)}
+.section-head{margin-bottom:15px}.section-head h2,.panel-heading h2{font-family:inherit;font-size:17px;font-weight:800;letter-spacing:-.45px}.eyebrow{letter-spacing:1.25px;font-size:9px}
+.welcome-hero{min-height:230px;border-radius:22px;padding:clamp(22px,3vw,36px);margin-bottom:26px;box-shadow:none;background:linear-gradient(115deg,#aaa6d5 0%,#918bc1 100%)}.hero-copy h2{font-family:inherit;font-size:clamp(34px,4.4vw,53px);font-weight:850;letter-spacing:-2px;line-height:1.02}.hero-copy h2 em{font-style:normal;color:#e0ff9a}.hero-copy p{font-size:13px;max-width:420px}.hero-date{border:1px solid #ffffff4a;background:#ffffff1b;border-radius:14px;padding:10px 13px}
+.dashboard-section-title{margin:5px 0 13px}.dashboard-section-title h2{font-size:19px;font-weight:800;letter-spacing:-.5px}.stats{gap:12px}.stat-card{border:1px solid var(--line);box-shadow:none;border-radius:16px;padding:15px 16px;min-height:120px}.stat-num{font-size:30px;letter-spacing:-1px}.stat-foot{font-size:11px}.stat-accent{height:4px;border-radius:8px}
+.dashboard-main-grid{gap:18px}.month-grid{gap:8px}.month{padding:11px;border-radius:13px;min-height:102px}.focus-card{border-radius:17px;box-shadow:none}.upcoming-panel{border-radius:17px}.daily-nudge{border-radius:16px}.quick-launch{border-radius:17px}
+.toolbar{gap:8px}.toolbar input,.toolbar select{min-height:40px}.task-toolbar{gap:10px}.task-filters input,.task-filters select{min-height:40px}.task-view-toggle{padding:3px;background:var(--surface2);border:1px solid var(--line);border-radius:12px}.task-view-toggle button{min-height:34px;border-radius:9px}.task-view-toggle button.active{background:var(--surface);box-shadow:0 2px 8px #39305012}
+.task-board{gap:11px}.task-card{border-radius:15px;padding:14px}.task-card-title{font-size:14px}.task-card-footer{gap:8px;flex-wrap:wrap}.task-card-actions{display:flex;gap:5px;flex-wrap:wrap}.task-card-actions .icon-btn{min-height:34px;padding:7px 10px}.task-current-status{background:var(--surface2);border:1px solid var(--line)}.task-latest-comment{background:var(--green3);color:var(--text);border-left-color:var(--green2)}
+input,select,textarea{min-height:42px;border-radius:11px;padding:10px 12px}textarea{min-height:96px}.field label{font-size:11px;letter-spacing:.15px}.table-wrap{border-radius:14px}th{background:var(--surface2);position:sticky;top:0;z-index:1}td,th{padding:11px 12px}
+.calendar{gap:6px}.day{border-radius:11px;min-height:82px;padding:8px}.day:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(62,51,100,.08)}.day.today{background:var(--green3)}.day-event{background:#e6f5c2;color:#46552b}
+.modal{border-radius:20px}.modal-backdrop{backdrop-filter:blur(5px)}.quick-choice{border-radius:14px;transition:transform .15s,border-color .15s}.quick-choice:hover{transform:translateY(-2px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.mobile-nav{gap:3px;justify-content:flex-start;padding:7px 9px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(48,41,82,.07)}.mobile-nav button{flex:0 0 58px;min-width:58px;min-height:49px;border-radius:11px;font-size:9px}.mobile-nav button.active{background:var(--green3);color:var(--green)}.mobile-nav span{font-size:17px}
+.command-backdrop{position:fixed;inset:0;background:#17132680;backdrop-filter:blur(5px);z-index:30;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 20px}.command-backdrop.show{display:flex}.command-palette{width:min(560px,100%);max-height:72vh;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 25px 80px #17132645;padding:12px}.command-search{display:flex;align-items:center;gap:10px;padding:5px 8px 11px;border-bottom:1px solid var(--line)}.command-search>span{font-size:22px;color:var(--muted)}.command-search input{border:0;background:transparent;box-shadow:none;outline:none!important;min-height:40px;font-size:14px}.command-search kbd{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:4px 7px;border-radius:6px}.command-hint{font-size:9px;font-weight:850;letter-spacing:1.2px;color:var(--muted);padding:12px 8px 6px}.command-results{display:grid;gap:3px}.command-item{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text);text-align:left;padding:10px;border-radius:10px;min-height:42px}.command-item:hover,.command-item[aria-selected="true"]{background:var(--surface2)}.command-item .command-icon{width:25px;height:25px;display:grid;place-items:center;background:var(--green3);border-radius:8px}.command-item small{margin-left:auto;color:var(--muted);font-size:10px}.command-footer{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 7px 2px;color:var(--muted);font-size:9px}
+.app.sidebar-collapsed{grid-template-columns:76px minmax(0,1fr)}.sidebar-collapsed .sidebar{padding-inline:10px;align-items:center}.sidebar-collapsed .brand{width:100%;text-align:center}.sidebar-collapsed .brand strong{font-size:0}.sidebar-collapsed .brand strong:after{content:'◉';font-size:25px}.sidebar-collapsed .brand span,.sidebar-collapsed .nav button .nav-label,.sidebar-collapsed .sidebar-note{display:none}.sidebar-collapsed .nav button{justify-content:center;padding-inline:6px;font-size:0}.sidebar-collapsed .nav button .ico{font-size:18px}
+@media(max-width:900px){.app{grid-template-columns:205px minmax(0,1fr)}.sidebar{padding:18px 10px}.nav button{font-size:11px}.topbar{align-items:flex-start}.cloud-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.app{display:block}.sidebar{display:none}.topbar{position:relative;top:auto;margin:0 0 16px;padding:4px 0 12px;flex-wrap:wrap}.topbar>div:first-child{width:100%}.topbar .actions{width:100%;justify-content:flex-start}.workspace-toggle{display:none}.cloud-overview{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}.cloud-overview-title{grid-column:1/-1}.cloud-actions{grid-column:1/-1;display:flex;flex-wrap:wrap}.welcome-hero{min-height:205px;padding:20px}.hero-art{right:-70px;opacity:.28}.hero-date{right:16px;bottom:14px}.stats{gap:8px}.stat-card{min-height:105px;padding:12px}.stat-num{font-size:25px}.dashboard-main-grid{grid-template-columns:1fr}.task-toolbar{display:grid}.task-filters{display:grid;grid-template-columns:1fr 1fr}.task-filters input{grid-column:1/-1}.task-view-toggle{width:100%}.command-backdrop{padding-top:8vh}.command-footer{flex-wrap:wrap}.day-overview-actions{justify-content:stretch}.day-overview-actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -620,28 +657,28 @@ input,select,textarea{border:1px solid var(--line);border-radius:13px;background
 <aside class="sidebar">
  <div class="brand"><strong>✳ Yearly Planner</strong><span>Make space for what matters</span></div>
  <nav class="nav" id="sideNav">
-  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Overview</button>
-  <button data-page="calendar"><span class="ico">▦</span>Calendar</button>
-  <button data-page="plannerStudio"><span class="ico">▣</span>Planning Studio</button>
-  <button data-page="tasks"><span class="ico">✓</span>Tasks</button>
-  <button data-page="projects"><span class="ico">▤</span>Projects</button>
-  <button data-page="goals"><span class="ico">◎</span>Goals</button>
-  <button data-page="budget"><span class="ico">¤</span>Budget</button>
-    <button data-page="reports"><span class="ico">▥</span>Reports</button>
-  <button data-page="notes"><span class="ico">✎</span>Notes</button>
-  <button data-page="settings"><span class="ico">⚙</span>Settings & Backup</button>
-  <button data-page="updates"><span class="ico">✦</span>Updates</button>
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span><span class="nav-label">Overview</span></button>
+  <button data-page="calendar"><span class="ico">▦</span><span class="nav-label">Calendar</span></button>
+  <button data-page="plannerStudio"><span class="ico">▣</span><span class="nav-label">Planning Studio</span></button>
+  <button data-page="tasks"><span class="ico">✓</span><span class="nav-label">Tasks</span></button>
+  <button data-page="projects"><span class="ico">▤</span><span class="nav-label">Projects</span></button>
+  <button data-page="goals"><span class="ico">◎</span><span class="nav-label">Goals</span></button>
+  <button data-page="budget"><span class="ico">¤</span><span class="nav-label">Budget</span></button>
+    <button data-page="reports"><span class="ico">▥</span><span class="nav-label">Reports</span></button>
+  <button data-page="notes"><span class="ico">✎</span><span class="nav-label">Notes</span></button>
+  <button data-page="settings"><span class="ico">⚙</span><span class="nav-label">Settings & Backup</span></button>
+  <button data-page="updates"><span class="ico">✦</span><span class="nav-label">Updates</span></button>
  </nav>
  <div class="sidebar-note">A softer way to stay on track.<br><br>Changes are saved automatically on this device.</div>
 </aside>
 <main>
  <header class="topbar">
   <div><h1 id="pageTitle">Your year at a glance</h1><div class="subtitle" id="pageSubtitle">A calm space to plan, focus and follow through.</div></div>
-  <div class="actions"><div class="cloud-account"><span id="cloudStatus" class="cloud-status">Cloud: signed out</span><button class="btn" id="cloudBtn" type="button">Sign in with Google</button></div><button class="btn" id="themeBtn">☾ Dark</button><button class="btn primary" id="quickAdd">＋ Quick add</button></div>
+  <div class="actions"><button class="btn workspace-toggle" id="workspaceToggle" type="button" aria-label="Collapse navigation" title="Collapse navigation">☰</button><div class="cloud-account"><span id="cloudStatus" class="cloud-status">Cloud: signed out</span><button class="btn" id="cloudBtn" type="button">Sign in with Google</button></div><button class="btn" id="themeBtn">☾ Dark</button><button class="btn primary" id="quickAdd">＋ Quick add</button></div>
  </header>
  <section class="cloud-overview" aria-label="Cloud sync overview">
   <span class="cloud-overview-title">CLOUD & DATA STATUS</span>
-  <div class="cloud-metric"><small>Current version</small><strong>V21</strong></div>
+  <div class="cloud-metric"><small>Current version</small><strong>V22.1</strong></div>
   <div class="cloud-metric"><small>Cloud version</small><strong id="cloudVersionValue">Not checked</strong></div>
   <div class="cloud-metric"><small>Last stored</small><strong id="cloudStoredValue">—</strong></div>
   <div class="cloud-metric"><small>Local records</small><strong id="localRecordCount">—</strong></div>
@@ -828,7 +865,7 @@ input,select,textarea{border:1px solid var(--line);border-radius:13px;background
  </section>
  <section class="page" id="updates">
   <div class="card"><div class="eyebrow">RELEASE NOTES</div><h2 style="font:500 27px Georgia,serif;margin:7px 0">What's new in Yearly Planner</h2><p class="muted">A record of improvements included in this release.</p>
-   <article class="update-entry"><h3>V22 — Gamified lavender workspace & visible task updates</h3><p>Current release · 3 December 2026</p><ul><li>Reworked the overall interface using the supplied lavender dashboard references, with soft purple surfaces, rounded panels and lime progress accents.</li><li>Added a planner XP and level system: completed tasks earn 50 XP, completed projects 150 XP and completed goals 200 XP. XP is calculated from existing records and does not alter your stored data.</li><li>Added five achievements: First Step, Momentum, Task Tamer, Project Finisher and Goal Getter.</li><li>Task cards now show the latest progress note, current status and last updated timestamp without opening the task history.</li><li>Task status changes now refresh the task list and dashboard immediately after saving.</li></ul></article><article class="update-entry"><h3>V21 — Refined workspace, calendar overview & task views</h3><p>Previous release · 3 December 2026</p><ul><li>Added seven coordinated colour palettes with light and dark variants, while retaining the green-and-brown identity as the default.</li><li>Click any calendar date to open a clean daily overview of tasks, events and programmes, with quick-add actions.</li><li>Added card and list task views, quick completion controls and a separate collapsed Completed group.</li><li>Refined spacing, cards, buttons and responsive layouts for a calmer native-app feel across phone, tablet and desktop.</li><li>Kept the existing unified Quick add workflow and extended date-aware entry from the calendar.</li></ul></article><article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
+   <article class="update-entry"><h3>V22.1 — Workspace experience overhaul</h3><p>Current release · 3 December 2026</p><ul><li>Rebuilt the visual hierarchy with a full-width, labelled navigation rail, clearer page headers and more consistent spacing.</li><li>Added a collapsible desktop/tablet navigation rail with its state remembered on this device.</li><li>Introduced a Ctrl/⌘ + K command palette for instant navigation and quick creation without hunting through menus.</li><li>Improved touch targets, keyboard focus, hover feedback, motion preferences and mobile navigation usability.</li><li>Refined cards, forms, tables, calendar cells, task cards and dashboard panels into a more cohesive productivity workspace.</li><li>Kept the lavender-and-lime gamified identity, existing data model, local storage and cloud integration.</li></ul></article><article class="update-entry"><h3>V22 — Gamified lavender workspace & visible task updates</h3><p>Current release · 3 December 2026</p><ul><li>Reworked the overall interface using the supplied lavender dashboard references, with soft purple surfaces, rounded panels and lime progress accents.</li><li>Added a planner XP and level system: completed tasks earn 50 XP, completed projects 150 XP and completed goals 200 XP. XP is calculated from existing records and does not alter your stored data.</li><li>Added five achievements: First Step, Momentum, Task Tamer, Project Finisher and Goal Getter.</li><li>Task cards now show the latest progress note, current status and last updated timestamp without opening the task history.</li><li>Task status changes now refresh the task list and dashboard immediately after saving.</li></ul></article><article class="update-entry"><h3>V21 — Refined workspace, calendar overview & task views</h3><p>Previous release · 3 December 2026</p><ul><li>Added seven coordinated colour palettes with light and dark variants, while retaining the green-and-brown identity as the default.</li><li>Click any calendar date to open a clean daily overview of tasks, events and programmes, with quick-add actions.</li><li>Added card and list task views, quick completion controls and a separate collapsed Completed group.</li><li>Refined spacing, cards, buttons and responsive layouts for a calmer native-app feel across phone, tablet and desktop.</li><li>Kept the existing unified Quick add workflow and extended date-aware entry from the calendar.</li></ul></article><article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
     <li>Expanded Android navigation to include every main desktop section, including Planning Studio, Settings & Backup and Updates.</li>
     <li>Added a cloud overview showing the current app version, stored cloud version, last stored time, and local versus cloud record totals.</li>
     <li>Added manual Sync Now and Refresh Status actions alongside automatic cloud sync after local saves.</li>
@@ -862,11 +899,18 @@ input,select,textarea{border:1px solid var(--line);border-radius:13px;background
  </div>
 </div>
 <div class="day-overview-backdrop" id="dayOverviewBackdrop" onclick="if(event.target===this)closeDayOverview()"><section class="day-overview" role="dialog" aria-modal="true" aria-labelledby="dayOverviewTitle"><header class="day-overview-head"><div><span class="eyebrow">DAILY OVERVIEW</span><h2 id="dayOverviewTitle">Day overview</h2><p id="dayOverviewMeta" class="muted"></p></div><button class="icon-btn" onclick="closeDayOverview()" aria-label="Close">✕</button></header><div class="day-overview-stats" id="dayOverviewStats"></div><div class="day-overview-items" id="dayOverviewItems"></div><footer class="day-overview-actions"><button class="btn" onclick="closeDayOverview()">Close</button><button class="btn soft" id="dayAddTask">＋ Add task</button><button class="btn primary" id="dayAddEvent">＋ Add event</button></footer></section></div>
+<div class="command-backdrop" id="commandBackdrop" aria-hidden="true">
+ <section class="command-palette" role="dialog" aria-modal="true" aria-label="Quick navigation">
+  <div class="command-search"><span>⌕</span><input id="commandSearch" type="search" placeholder="Jump to a section or create something…" autocomplete="off"><kbd>ESC</kbd></div>
+  <div class="command-hint">NAVIGATION</div><div id="commandResults" class="command-results"></div>
+  <div class="command-footer"><span>↑ ↓ to move</span><span>Enter to open</span><span>Ctrl / ⌘ + K</span></div>
+ </section>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='yearlyPlannerTablet_v1';
-const APP_VERSION='V21';
+const APP_VERSION='V22.1';
 const EMPTY_DATA=()=>({tasks:[],events:[],projects:[],goals:[],notes:[],priorities:[],expenses:[],transactions:[],accounts:[],loans:[],plannerSheets:[],preferences:{gentleReminder:'Progress is built in the small things you do consistently.'}});
 let data=load(), currentPage='dashboard', calendarDate=new Date(), editing=null, formType=null;
 ['priorities','expenses','transactions','accounts','loans','plannerSheets'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
@@ -1783,6 +1827,26 @@ window.__yearlyPlannerBridge = {
 
 setTheme(localStorage.getItem('ypTheme')||'light');setPalette(localStorage.getItem('ypPalette')||'sage');renderAll();window.plannerStorageReady=initialiseStorage();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updateStorageInfo()});
+
+
+// V22.1 workspace navigation, command palette and remembered sidebar state.
+(()=>{
+ const app=document.querySelector('.app'),toggle=document.getElementById('workspaceToggle');
+ if(!app)return;
+ try{if(localStorage.getItem('yp_sidebar_collapsed')==='1'&&innerWidth>650)app.classList.add('sidebar-collapsed')}catch(e){}
+ toggle?.addEventListener('click',()=>{app.classList.toggle('sidebar-collapsed');try{localStorage.setItem('yp_sidebar_collapsed',app.classList.contains('sidebar-collapsed')?'1':'0')}catch(e){};toggle.setAttribute('aria-label',app.classList.contains('sidebar-collapsed')?'Expand navigation':'Collapse navigation')});
+ const backdrop=document.getElementById('commandBackdrop'),input=document.getElementById('commandSearch'),results=document.getElementById('commandResults');
+ const pages=[['Overview','dashboard','⌂'],['Calendar','calendar','▦'],['Planning Studio','plannerStudio','▣'],['Tasks','tasks','✓'],['Projects','projects','▤'],['Goals','goals','◎'],['Budget','budget','¤'],['Reports','reports','▥'],['Notes','notes','✎'],['Settings & Backup','settings','⚙'],['Updates','updates','✦']];
+ const creates=[['New task','task','＋'],['New event','event','◷'],['New project','project','◈'],['New goal','goal','◎'],['New note','note','✎'],['New priority','priority','✳'],['New budget allocation','expense','¤'],['New transaction','transaction','↗']];
+ let items=[],active=0;
+ function close(){backdrop.classList.remove('show');backdrop.setAttribute('aria-hidden','true')}
+ function run(item){close();if(item.page){if(typeof navigate==='function')navigate(item.page)}else if(item.create){const b=document.querySelector(`[data-add="${item.create}"]`);if(b)b.click();else if(typeof openQuickAdd==='function')openQuickAdd(item.create);else document.getElementById('quickAdd')?.click()}}
+ function paint(){const q=(input.value||'').trim().toLowerCase();items=[...pages.filter(x=>x[0].toLowerCase().includes(q)).map(x=>({label:x[0],icon:x[2],page:x[1],kind:'Go to'})),...creates.filter(x=>x[0].toLowerCase().includes(q)).map(x=>({label:x[0],icon:x[2],create:x[1],kind:'Create'}))];active=Math.min(active,Math.max(0,items.length-1));results.innerHTML=items.length?items.map((x,i)=>`<button type="button" class="command-item" data-command-index="${i}" aria-selected="${i===active}"><span class="command-icon">${x.icon}</span><b>${x.label}</b><small>${x.kind}</small></button>`).join(''):'<div class="empty">No matching action. Try another search.</div>';results.querySelectorAll('[data-command-index]').forEach(b=>b.addEventListener('click',()=>run(items[Number(b.dataset.commandIndex)])))}
+ function open(){backdrop.classList.add('show');backdrop.setAttribute('aria-hidden','false');input.value='';active=0;paint();setTimeout(()=>input.focus(),20)}
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open();return}if(!backdrop.classList.contains('show'))return;if(e.key==='Escape'){close();return}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();active=(active+(e.key==='ArrowDown'?1:-1)+items.length)%Math.max(items.length,1);paint()}if(e.key==='Enter'&&items[active]){e.preventDefault();run(items[active])}});
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)close()});input.addEventListener('input',()=>{active=0;paint()});
+ toggle?.setAttribute('aria-label',app.classList.contains('sidebar-collapsed')?'Expand navigation':'Collapse navigation');
+})();
 
 </script>
 
