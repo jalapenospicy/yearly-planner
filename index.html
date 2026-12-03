@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#355844">
-<title>Yearly Planner — V20</title>
+<title>Yearly Planner — V21</title>
 <style>
 :root{
  --bg:#f4f1e8;--surface:#fffdf7;--surface2:#ebe6d8;--text:#26382d;--muted:#718074;
@@ -486,7 +486,7 @@ input,select,textarea{border-radius:11px}
 .priority-controls button{border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 @media(max-width:650px){.studio-display-settings{width:100%}.studio-display-settings .field{flex:1;min-width:0}.priority-row{grid-template-columns:30px minmax(0,1fr) auto}.priority-row .priority-controls{grid-column:2/-1;justify-content:flex-end}}
 
-/* YEARLY PLANNER V20 — responsive parity, cloud status and release notes */
+/* YEARLY PLANNER V21 — refined workspace, calendar overview and task views */
 .cloud-overview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;margin:-8px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
 .cloud-overview .cloud-overview-title{font-size:11px;font-weight:850;letter-spacing:.08em;color:var(--muted);margin-right:3px}
 .cloud-metric{display:grid;gap:2px;min-width:95px}.cloud-metric small{font-size:9px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em}.cloud-metric strong{font-size:12px;overflow-wrap:anywhere}
@@ -500,6 +500,61 @@ input,select,textarea{border-radius:11px}
 @media(max-width:650px){.cloud-overview{align-items:flex-start;gap:9px;margin:0 0 14px;padding:11px}.cloud-overview-title{width:100%}.cloud-metric{min-width:calc(50% - 8px);flex:1}.cloud-overview .cloud-actions{width:100%;margin:2px 0 0}.cloud-overview .cloud-actions .btn{flex:1}.dashboard-right{grid-template-columns:1fr}.upcoming-panel{grid-row:auto}.mobile-nav{bottom:0}.mobile-nav button{font-size:9px;min-width:61px}.mobile-nav span{font-size:17px}main{padding-bottom:100px}.topbar{align-items:flex-start}.topbar .actions{gap:6px}}
 @media(min-width:651px) and (max-width:1100px){.app{grid-template-columns:190px minmax(0,1fr)}.v3-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid{grid-template-columns:1fr}.dashboard-right{grid-template-columns:repeat(2,minmax(0,1fr))}.upcoming-panel{grid-row:span 2}.studio-showcase{grid-template-columns:1fr 1fr}}
 @media(max-width:820px) and (min-width:651px){.sidebar{padding:20px 10px}.nav button{padding:10px 9px;font-size:11px}.brand strong{font-size:19px}main{padding:18px 16px 35px}.welcome-hero{min-height:225px}.hero-art{transform:translateY(-50%) scale(.68);right:-28px;opacity:.48}.studio-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* V21 — calm native-style workspace */
+:root{--shadow:0 2px 12px rgba(35,55,40,.045)}
+.card{box-shadow:none;border-radius:15px;padding:16px}
+.page>.card{border-color:transparent;background:transparent;padding:4px 0}
+.page>.card>.section-head{margin-bottom:12px}
+.btn{border-radius:10px;padding:8px 12px;font-size:13px}
+.btn.primary{box-shadow:none}
+.nav button{border-radius:10px}
+.task-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 8px}
+.task-filters{flex:1;margin:0;min-width:250px}
+.task-view-toggle{display:flex;gap:3px;padding:3px;border-radius:10px;background:var(--surface2)}
+.task-view-toggle button{border:0;background:transparent;color:var(--muted);padding:7px 11px;border-radius:8px;font-size:12px;font-weight:700}
+.task-view-toggle button.active{background:var(--surface);color:var(--text);box-shadow:0 1px 4px #00000012}
+.task-summary-line{font-size:12px;color:var(--muted);margin:5px 0 12px}
+.task-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.task-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0;transition:border-color .18s,transform .18s}
+.task-card:hover{border-color:var(--green2);transform:translateY(-1px)}
+.task-card.completed{opacity:.72;background:var(--surface2)}
+.task-card-top{display:flex;align-items:flex-start;gap:9px}
+.task-card-top .task-check{width:20px;height:20px;flex:none;accent-color:var(--green2);margin-top:2px}
+.task-card-title{font-weight:750;line-height:1.3;overflow-wrap:anywhere;flex:1}
+.task-card.completed .task-card-title{text-decoration:line-through;color:var(--muted)}
+.task-card-meta{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0;color:var(--muted);font-size:11px}
+.task-card-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:9px;margin-top:9px}
+.task-card-footer select{width:auto;max-width:155px;padding:6px 8px;font-size:11px}
+.task-card-actions{display:flex;gap:5px}
+.task-completed-group{margin-top:16px}
+.task-completed-group>summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:750;padding:9px 2px}
+.task-list-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden}
+.task-list-table td{vertical-align:middle}
+.day-overview-backdrop{display:none;position:fixed;inset:0;background:#10171099;z-index:30;align-items:center;justify-content:center;padding:16px}
+.day-overview-backdrop.show{display:flex}
+.day-overview{width:min(760px,100%);max-height:90vh;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 24px 70px #0004}
+.day-overview-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.day-overview-head h2{font-size:clamp(24px,4vw,32px);letter-spacing:-.8px;margin:5px 0}
+.day-overview-head p{margin:0 0 15px}
+.day-overview-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}
+.day-overview-stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.day-overview-stat strong{display:block;font-size:23px}.day-overview-stat span{font-size:11px;color:var(--muted)}
+.day-overview-items{display:grid;gap:8px}
+.day-overview-item{display:flex;align-items:flex-start;gap:11px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.day-overview-item .item-main{flex:1;min-width:0}.day-overview-item small{display:block;color:var(--muted);margin-top:3px}
+.day-overview-item.done{opacity:.65}.day-overview-item.done .item-title{text-decoration:line-through}
+.day-overview-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px}
+.day{cursor:pointer;transition:background .15s,border-color .15s}.day:hover{border-color:var(--green2);background:var(--green3)}
+[data-palette="forest"]{--bg:#f1f2e9;--surface:#fffefa;--surface2:#e5e9dc;--text:#263b30;--muted:#778477;--green:#315641;--green2:#64836a;--green3:#dfe9dc;--brown:#94704f;--brown2:#c4a17e;--line:#dfe4d8}
+[data-theme="dark"][data-palette="forest"]{--bg:#17251c;--surface:#233329;--surface2:#304235;--text:#edf3e9;--muted:#aab9a8;--green:#a9c5a8;--green2:#819f82;--green3:#344b39;--line:#405344}
+[data-palette="olive"]{--bg:#f3f0e4;--surface:#fffdf6;--surface2:#e9e5d3;--text:#3c402d;--muted:#81836b;--green:#59613b;--green2:#87905b;--green3:#e8ebd8;--brown:#92704e;--brown2:#c7aa84;--line:#e1ddcc}
+[data-theme="dark"][data-palette="olive"]{--bg:#24271b;--surface:#303425;--surface2:#414632;--text:#f0f0df;--muted:#b7b89c;--green:#c0c99a;--green2:#a3ad78;--green3:#454b35;--line:#505640}
+[data-palette="slate"]{--bg:#eef0ed;--surface:#fff;--surface2:#e4e8e3;--text:#303b38;--muted:#788580;--green:#46645a;--green2:#6d8e80;--green3:#dce9e2;--brown:#8b735d;--brown2:#bba58e;--line:#dce2dd}
+[data-theme="dark"][data-palette="slate"]{--bg:#1b2421;--surface:#26322e;--surface2:#34423c;--text:#eaf0eb;--muted:#a8b7ae;--green:#a8c7b7;--green2:#83a994;--green3:#354b41;--line:#43544b}
+@media(max-width:700px){.task-board{grid-template-columns:1fr}.task-filters{min-width:100%}.task-filters input{min-width:100%}.task-filters select{flex:1}.task-view-toggle{width:100%}.task-view-toggle button{flex:1}.day-overview{align-self:flex-end;border-radius:20px 20px 0 0;max-height:88vh}.day-overview-stats{gap:6px}.day-overview-stat{padding:9px}.day-overview-stat strong{font-size:20px}}
+@media(min-width:701px) and (max-width:1050px){.app{grid-template-columns:210px minmax(0,1fr)}.task-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -530,7 +585,7 @@ input,select,textarea{border-radius:11px}
  </header>
  <section class="cloud-overview" aria-label="Cloud sync overview">
   <span class="cloud-overview-title">CLOUD & DATA STATUS</span>
-  <div class="cloud-metric"><small>Current version</small><strong>V20</strong></div>
+  <div class="cloud-metric"><small>Current version</small><strong>V21</strong></div>
   <div class="cloud-metric"><small>Cloud version</small><strong id="cloudVersionValue">Not checked</strong></div>
   <div class="cloud-metric"><small>Last stored</small><strong id="cloudStoredValue">—</strong></div>
   <div class="cloud-metric"><small>Local records</small><strong id="localRecordCount">—</strong></div>
@@ -627,7 +682,7 @@ input,select,textarea{border-radius:11px}
  <section class="page" id="tasks">
   <div class="card">
    <div class="section-head"><h2>Task manager</h2><button class="btn primary" data-add="task">＋ Add task</button></div>
-   <div class="toolbar"><input id="taskSearch" placeholder="Search tasks…" style="flex:1"><select id="taskFilter" style="width:auto"><option value="all">All tasks</option><option>Not Started</option><option>In Progress</option><option>On Hold</option><option>Dropped</option><option>Completed</option></select><select id="taskSort" style="width:auto"><option value="date">Sort: due date</option><option value="priority">Sort: priority</option><option value="title">Sort: title</option></select></div>
+   <div class="task-toolbar"><div class="toolbar task-filters"><input id="taskSearch" placeholder="Search tasks…" style="flex:1"><select id="taskFilter" style="width:auto"><option value="all">All tasks</option><option>Not Started</option><option>In Progress</option><option>On Hold</option><option>Dropped</option><option>Completed</option></select><select id="taskSort" style="width:auto"><option value="date">Due date</option><option value="priority">Priority</option><option value="title">Title</option></select></div><div class="task-view-toggle" role="group" aria-label="Task view"><button type="button" class="active" data-task-view="cards">▦ Cards</button><button type="button" data-task-view="list">☷ List</button></div></div><div class="task-summary-line" id="taskSummaryLine"></div>
    <div id="taskList"></div>
   </div>
  </section>
@@ -707,7 +762,7 @@ input,select,textarea{border-radius:11px}
   <div class="grid two">
    <div class="card"><h2 style="margin-top:0">Appearance</h2><p class="muted">Choose a colour mood, then switch between light and dark mode.</p>
     <div class="palette-options">
-     <button class="palette-choice" data-palette="sage">🌿 Sage & cream</button><button class="palette-choice" data-palette="ocean">🌊 Ocean & mist</button><button class="palette-choice" data-palette="lavender">✿ Lavender & blush</button><button class="palette-choice" data-palette="terracotta">☀ Terracotta & sand</button>
+     <button class="palette-choice" data-palette="sage">🌿 Sage & cream</button><button class="palette-choice" data-palette="forest">🌲 Forest & oat</button><button class="palette-choice" data-palette="olive">🫒 Olive & linen</button><button class="palette-choice" data-palette="ocean">🌊 Ocean & mist</button><button class="palette-choice" data-palette="lavender">✿ Lavender & blush</button><button class="palette-choice" data-palette="terracotta">☀ Terracotta & sand</button><button class="palette-choice" data-palette="slate">◈ Slate & stone</button>
     </div><div class="theme-mode-row"><button class="btn" id="lightChoice">☀ Light mode</button><button class="btn" id="darkChoice">☾ Dark mode</button></div></div>
    <div class="card"><h2 style="margin-top:0">Gentle reminder</h2><p class="muted">Write a short reminder that will appear on your Overview.</p><div class="field"><label for="gentleReminderInput">Your reminder</label><textarea id="gentleReminderInput" maxlength="240" placeholder="A gentle reminder for yourself…"></textarea></div><button class="btn primary" id="saveGentleReminder" type="button" style="margin-top:10px">Save reminder</button></div>
    <div class="card"><h2 style="margin-top:0">Your data</h2><p class="muted">Your planner saves locally on this device and, after Google sign-in, synchronises planner records to your private Firebase account. The cloud overview at the top compares local and cloud record totals. Backup imports merge safely: duplicates are skipped and conflicting records are preserved separately.</p><div class="toolbar"><button class="btn primary" id="exportBtn">↓ Export backup</button><label class="btn" for="importFile">↑ Import backup</label><input id="importFile" type="file" accept=".json,application/json" hidden></div><button class="btn danger" id="clearBtn">Clear all planner data</button><div class="storage-panel"><div class="storage-panel-head"><strong>Storage health</strong><button class="btn" type="button" id="checkStorageBtn">Check again</button></div><div id="storageStatus" class="storage-status">Checking browser storage…</div><div id="storageDetails" class="muted storage-details">Storage is kept separately for each website origin and browser profile.</div></div></div>
@@ -716,7 +771,7 @@ input,select,textarea{border-radius:11px}
  </section>
  <section class="page" id="updates">
   <div class="card"><div class="eyebrow">RELEASE NOTES</div><h2 style="font:500 27px Georgia,serif;margin:7px 0">What's new in Yearly Planner</h2><p class="muted">A record of improvements included in this release.</p>
-   <article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
+   <article class="update-entry"><h3>V21 — Refined workspace, calendar overview & task views</h3><p>Current release · 3 December 2026</p><ul><li>Added seven coordinated colour palettes with light and dark variants, while retaining the green-and-brown identity as the default.</li><li>Click any calendar date to open a clean daily overview of tasks, events and programmes, with quick-add actions.</li><li>Added card and list task views, quick completion controls and a separate collapsed Completed group.</li><li>Refined spacing, cards, buttons and responsive layouts for a calmer native-app feel across phone, tablet and desktop.</li><li>Kept the existing unified Quick add workflow and extended date-aware entry from the calendar.</li></ul></article><article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
     <li>Expanded Android navigation to include every main desktop section, including Planning Studio, Settings & Backup and Updates.</li>
     <li>Added a cloud overview showing the current app version, stored cloud version, last stored time, and local versus cloud record totals.</li>
     <li>Added manual Sync Now and Refresh Status actions alongside automatic cloud sync after local saves.</li>
@@ -749,11 +804,12 @@ input,select,textarea{border-radius:11px}
   <form id="entryForm" hidden><div id="formFields" class="form-grid"></div><div class="modal-actions"><button type="button" class="btn" id="backToChoices">← Back</button><span></span><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">Save item</button></div></form>
  </div>
 </div>
+<div class="day-overview-backdrop" id="dayOverviewBackdrop" onclick="if(event.target===this)closeDayOverview()"><section class="day-overview" role="dialog" aria-modal="true" aria-labelledby="dayOverviewTitle"><header class="day-overview-head"><div><span class="eyebrow">DAILY OVERVIEW</span><h2 id="dayOverviewTitle">Day overview</h2><p id="dayOverviewMeta" class="muted"></p></div><button class="icon-btn" onclick="closeDayOverview()" aria-label="Close">✕</button></header><div class="day-overview-stats" id="dayOverviewStats"></div><div class="day-overview-items" id="dayOverviewItems"></div><footer class="day-overview-actions"><button class="btn" onclick="closeDayOverview()">Close</button><button class="btn soft" id="dayAddTask">＋ Add task</button><button class="btn primary" id="dayAddEvent">＋ Add event</button></footer></section></div>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='yearlyPlannerTablet_v1';
-const APP_VERSION='V20';
+const APP_VERSION='V21';
 const EMPTY_DATA=()=>({tasks:[],events:[],projects:[],goals:[],notes:[],priorities:[],expenses:[],transactions:[],accounts:[],loans:[],plannerSheets:[],preferences:{gentleReminder:'Progress is built in the small things you do consistently.'}});
 let data=load(), currentPage='dashboard', calendarDate=new Date(), editing=null, formType=null;
 ['priorities','expenses','transactions','accounts','loans','plannerSheets'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
@@ -1034,17 +1090,21 @@ function statusStamp(ts){
  if(!ts)return 'No status changes recorded yet';
  const d=new Date(ts);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
 }
+let taskViewMode=localStorage.getItem('ypTaskView')||'cards';
+function taskCard(t){
+ const project=(data.projects||[]).find(p=>p.id===t.projectId),history=Array.isArray(t.statusHistory)?t.statusHistory:[];
+ const done=t.status==='Completed';
+ return `<article class="task-card ${done?'completed':''}"><div class="task-card-top"><input class="task-check" type="checkbox" ${done?'checked':''} aria-label="Mark ${esc(t.title)} completed" onchange="setTaskStatus('${t.id}',this.checked?'Completed':'In Progress')"><div class="task-card-title">${esc(t.title)}</div><span class="badge ${t.priority==='High'||t.priority==='Critical'?'brown':''}">${esc(t.priority||'Normal')}</span></div><div class="task-card-meta"><span>◷ ${dateFmt(t.date)}</span>${t.category?`<span>· ${esc(t.category)}</span>`:''}${project?`<span>· ${esc(project.title)}</span>`:''}</div>${t.description?`<div class="muted" style="font-size:12px">${esc(t.description)}</div>`:''}<div class="task-card-footer"><select aria-label="Task status" onchange="setTaskStatus('${t.id}',this.value)">${['Not Started','In Progress','On Hold','Completed','Dropped'].map(v=>`<option ${v===(t.status||'Not Started')?'selected':''}>${v}</option>`).join('')}</select><div class="task-card-actions"><button class="icon-btn" onclick="addTaskComment('${t.id}')" title="Add update">＋</button><button class="icon-btn" onclick="edit('task','${t.id}')">Edit</button><button class="icon-btn" onclick="remove('task','${t.id}')">×</button></div></div>${history.length?`<details class="task-history"><summary>${history.length} status update${history.length===1?'':'s'}</summary>${history.slice().reverse().map(h=>`<p><b>${esc(h.to||'')}</b> · ${statusStamp(h.at)}</p>`).join('')}</details>`:''}</article>`;
+}
 function renderTasks(){
- let q=$('#taskSearch').value.toLowerCase(),f=$('#taskFilter').value,s=$('#taskSort').value;
+ let q=$('#taskSearch').value.toLowerCase(),f=$('#taskFilter').value,sort=$('#taskSort').value;
  let a=data.tasks.filter(t=>(f==='all'||t.status===f)&&[t.title,t.category,t.project,t.description].join(' ').toLowerCase().includes(q));
- a.sort((x,y)=>s==='title'?x.title.localeCompare(y.title):s==='priority'?['Critical','High','Medium','Low'].indexOf(x.priority)-['Critical','High','Medium','Low'].indexOf(y.priority):(x.date||'9999').localeCompare(y.date||'9999'));
- $('#taskList').innerHTML=a.length?`<div class="table-wrap"><table><thead><tr><th>Task</th><th>Due</th><th>Priority</th><th>Status & history</th><th>Actions</th></tr></thead><tbody>${a.map(t=>{
-  const history=Array.isArray(t.statusHistory)?t.statusHistory:[];
-  const project=(data.projects||[]).find(p=>p.id===t.projectId);
-  return `<tr><td><strong>${esc(t.title)}</strong><div class="muted">${esc(t.category||project?.title||'')}</div></td><td>${dateFmt(t.date)}</td><td><span class="badge ${t.priority==='High'||t.priority==='Critical'?'brown':''}">${esc(t.priority||'—')}</span></td><td><div class="task-status-buttons">${['Not Started','In Progress','On Hold','Completed','Dropped'].map(v=>`<button type="button" class="status-pill ${v===(t.status||'Not Started')?'selected':''}" onclick="setTaskStatus('${t.id}','${v}')">${v}</button>`).join('')}</div><div class="task-status-time">${history.length?'Last changed: '+statusStamp(history[history.length-1].at):'Status set: '+(t.createdAt?statusStamp(t.createdAt):'—')}</div>${history.length?`<details class="task-history"><summary>${history.length} status update${history.length===1?'':'s'}</summary><div>${history.slice().reverse().map(h=>`<p><b>${esc(h.to||'')}</b> <span>${statusStamp(h.at)}</span>${h.from?`<small>from ${esc(h.from)}</small>`:''}</p>`).join('')}</div></details>`:''}
-  ${t.comments?.length?`<div class="task-latest-comment"><b>Latest update:</b> ${esc(t.comments[t.comments.length-1].text)}<small>${statusStamp(t.comments[t.comments.length-1].at)}</small><details><summary>View all comments (${t.comments.length})</summary>${t.comments.slice().reverse().map(c=>`<p>${esc(c.text)}<small>${statusStamp(c.at)}</small></p>`).join('')}</details></div>`:''}
-  <button class="btn task-comment-btn" type="button" onclick="addTaskComment('${t.id}')">＋ Add update / comment</button></td><td><div class="row-actions"><button class="icon-btn" onclick="edit('task','${t.id}')">Edit</button><button class="icon-btn" onclick="remove('task','${t.id}')">×</button></div></td></tr>`;
- }).join('')}</tbody></table></div>`:'<div class="empty">No tasks found. Add a task to get started.</div>';
+ a.sort((x,y)=>sort==='title'?x.title.localeCompare(y.title):sort==='priority'?['Critical','High','Medium','Low'].indexOf(x.priority)-['Critical','High','Medium','Low'].indexOf(y.priority):(x.date||'9999').localeCompare(y.date||'9999'));
+ const open=a.filter(t=>t.status!=='Completed'),completed=a.filter(t=>t.status==='Completed');
+ $('#taskSummaryLine').textContent=`${open.length} active · ${completed.length} completed · ${data.tasks.length} total`;
+ $$('[data-task-view]').forEach(b=>b.classList.toggle('active',b.dataset.taskView===taskViewMode));
+ const renderGroup=(items)=>items.length?(taskViewMode==='cards'?`<div class="task-board">${items.map(taskCard).join('')}</div>`:`<div class="table-wrap"><table class="task-list-table"><thead><tr><th>Task</th><th>Due</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody>${items.map(t=>`<tr><td><strong>${esc(t.title)}</strong><div class="muted">${esc(t.category||'')}</div></td><td>${dateFmt(t.date)}</td><td>${esc(t.priority||'Normal')}</td><td><select style="width:auto" onchange="setTaskStatus('${t.id}',this.value)">${['Not Started','In Progress','On Hold','Completed','Dropped'].map(v=>`<option ${v===(t.status||'Not Started')?'selected':''}>${v}</option>`).join('')}</select></td><td><div class="row-actions"><button class="icon-btn" onclick="edit('task','${t.id}')">Edit</button><button class="icon-btn" onclick="remove('task','${t.id}')">×</button></div></td></tr>`).join('')}</tbody></table></div>`):'<div class="empty">No tasks in this group.</div>';
+ $('#taskList').innerHTML=`<section><div class="section-head"><h3 style="font-size:14px;margin:0">To do <span class="muted">(${open.length})</span></h3></div>${renderGroup(open)}</section>${completed.length?`<details class="task-completed-group"><summary>Completed · ${completed.length} (kept out of the way)</summary>${renderGroup(completed)}</details>`:''}`;
 }
 window.addTaskComment=async id=>{
  const task=data.tasks.find(t=>t.id===id);if(!task)return;
@@ -1128,7 +1188,7 @@ function renderCalendar(){
   let ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
   let ev=data.events.filter(e=>e.date===ds),ts=data.tasks.filter(t=>t.date===ds&&t.status!=='Completed');
   let items=[...ev.map(e=>({title:e.title,kind:e.eventType||'Event'})),...ts.map(t=>({title:t.title,kind:'Task'}))];
-  out+=`<div class="day ${ds===today?'today':''}" onclick="openEventForDate('${ds}')"><div class="daynum">${d}</div>${items.slice(0,3).map(x=>`<span class="day-event" title="${esc(x.kind)}: ${esc(x.title)}">${x.kind==='Task'?'✓ ':''}${esc(x.title)}</span>`).join('')}${items.length>3?`<small>+${items.length-3} more</small>`:''}</div>`;
+  out+=`<div class="day ${ds===today?'today':''}" onclick="openDayOverview('${ds}')"><div class="daynum">${d}</div>${items.slice(0,3).map(x=>`<span class="day-event" title="${esc(x.kind)}: ${esc(x.title)}">${x.kind==='Task'?'✓ ':''}${esc(x.title)}</span>`).join('')}${items.length>3?`<small>+${items.length-3} more</small>`:''}</div>`;
  }
  $('#calendarGrid').innerHTML=out;
  let list=[
@@ -1138,15 +1198,21 @@ function renderCalendar(){
  $('#eventCount').textContent=list.length+' items';
  $('#eventList').innerHTML=list.length?list.map(e=>`<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${dateFmt(e.date)} · ${esc(e._kind)} ${e.time?'· '+esc(e.time):''} ${e.location?'· '+esc(e.location):''}</div></div><div class="row-actions"><button class="icon-btn" onclick="edit('${e._source}','${e.id}')">Edit</button>${e._source==='task'?`<button class="icon-btn" onclick="navigate('tasks')">View task</button>`:`<button class="icon-btn" onclick="remove('event','${e.id}')">×</button>`}</div></div>`).join(''):'<div class="empty">No tasks or events scheduled yet.</div>';
 }
-window.openEventForDate=d=>{
- showQuickAdd();
- $('#modalEyebrow').textContent='ADD TO '+dateFmt(d).toUpperCase();
- $('#modalTitle').textContent='What would you like to add?';
- $$('#quickChoices [data-choice]').forEach(b=>b.hidden=!['task','event'].includes(b.dataset.choice));
- $('#quickChoices').querySelectorAll('[data-choice="task"],[data-choice="event"]').forEach(b=>{
-  b.onclick=()=>{const type=b.dataset.choice;openForm(type).then(()=>{const date=$('#formFields [name="date"]');if(date)date.value=d;if(type==='event'){const t=$('#formFields [name="eventType"]');if(t)t.value='Event'}})};
- });
+window.openDayOverview=d=>{
+ const date=new Date(d+'T00:00:00'),events=data.events.filter(e=>e.date===d),tasks=data.tasks.filter(t=>t.date===d);
+ const rows=[...events.map(x=>({...x,_kind:x.eventType||'Event',_source:'event'})),...tasks.map(x=>({...x,_kind:'Task',_source:'task'}))].sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ const completed=tasks.filter(t=>t.status==='Completed').length;
+ $('#dayOverviewTitle').textContent=date.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('#dayOverviewMeta').textContent=rows.length?`${rows.length} scheduled item${rows.length===1?'':'s'} · ${completed} task${completed===1?'':'s'} completed`:'A clear day. Nothing scheduled yet.';
+ $('#dayOverviewStats').innerHTML=`<div class="day-overview-stat"><strong>${events.length}</strong><span>Events / programmes</span></div><div class="day-overview-stat"><strong>${tasks.length}</strong><span>Tasks</span></div><div class="day-overview-stat"><strong>${completed}</strong><span>Completed</span></div>`;
+ $('#dayOverviewItems').innerHTML=rows.length?rows.map(x=>`<article class="day-overview-item ${x.status==='Completed'?'done':''}"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(x.title)}</div><small>${esc(x._kind)}${x.time?' · '+esc(x.time):''}${x.location?' · '+esc(x.location):''}${x.status?' · '+esc(x.status):''}</small>${x.description?`<small>${esc(x.description)}</small>`:''}</div><button class="icon-btn" onclick="closeDayOverview();${x._source==='task'?`edit('task','${x.id}')`:`edit('event','${x.id}')`}">Open</button></article>`).join(''):'<div class="empty">No tasks or events for this date.</div>';
+ $('#dayOverviewBackdrop').classList.add('show');
+ $('#dayAddTask').onclick=()=>{closeDayOverview();openForm('task').then(()=>{const el=$('#formFields [name="date"]');if(el)el.value=d})};
+ $('#dayAddEvent').onclick=()=>{closeDayOverview();openForm('event').then(()=>{const el=$('#formFields [name="date"]');if(el)el.value=d})};
 };
+window.closeDayOverview=()=>$('#dayOverviewBackdrop').classList.remove('show');
+window.openEventForDate=d=>openDayOverview(d);
+
 
 function renderPlanning(){
  const now=new Date(),today=now.toISOString().slice(0,10);
@@ -1573,8 +1639,8 @@ function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoal
 $('#taskSearch').addEventListener('input',renderTasks);$('#taskFilter').addEventListener('change',renderTasks);$('#taskSort').addEventListener('change',renderTasks);
 $('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
 let yr=$('#overviewYear');for(let y=new Date().getFullYear()-2;y<=new Date().getFullYear()+5;y++)yr.add(new Option(y,y));yr.value=new Date().getFullYear();yr.onchange=renderDashboard;
-$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('#lightChoice').onclick=()=>setTheme('light');$('#darkChoice').onclick=()=>setTheme('dark');$$('.palette-choice').forEach(b=>b.onclick=()=>setPalette(b.dataset.palette));$('#checkStorageBtn').onclick=updateStorageInfo;
-$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:20,appVersion:'V20',exported:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearly-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
+const savedTheme=localStorage.getItem('ypTheme')||'light';setTheme(savedTheme);setPalette(localStorage.getItem('ypPalette')||'sage');taskViewMode=localStorage.getItem('ypTaskView')||'cards';$$('[data-task-view]').forEach(b=>b.addEventListener('click',()=>{taskViewMode=b.dataset.taskView;localStorage.setItem('ypTaskView',taskViewMode);renderTasks()}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDayOverview()});$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('#lightChoice').onclick=()=>setTheme('light');$('#darkChoice').onclick=()=>setTheme('dark');$$('.palette-choice').forEach(b=>b.onclick=()=>setPalette(b.dataset.palette));$('#checkStorageBtn').onclick=updateStorageInfo;
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:21,appVersion:'V21',exported:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearly-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
 $('#importFile').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
  const keys=['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans','plannerSheets'];
@@ -1588,7 +1654,7 @@ $('#importFile').onchange=async e=>{
   const incoming=parsed.data&&typeof parsed.data==='object'?parsed.data:parsed;
   const recognised=keys.filter(k=>Array.isArray(incoming[k]));
   if(!recognised.length)throw new Error('This JSON does not contain planner data. Please select a Yearly Planner backup.');
-  // V20 safe import: merge by ID, skip exact duplicates, preserve ID collisions as separate records.
+  // V21 safe import: merge by ID, skip exact duplicates, preserve ID collisions as separate records.
   const next={...EMPTY_DATA(),...data};
   let added=0,duplicates=0,collisions=0;
   const stable=value=>{if(Array.isArray(value))return '['+value.map(stable).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';return JSON.stringify(value)};
@@ -1688,7 +1754,7 @@ function setCloudStatus(message, kind = "") {
 }
 window.firebaseCloudSetStatus = setCloudStatus;
 window.firebaseCloudUser = null;
-window.firebaseCloudLocalVersion = "V20";
+window.firebaseCloudLocalVersion = "V21";
 
 function plannerDoc(uid) {
   return doc(db, "users", uid, "planner", "main");
@@ -1764,14 +1830,14 @@ window.firebaseCloudSave = async (snapshot) => {
     await setDoc(ref, {
       data: payload,
       schemaVersion: 1,
-      appVersion: "V20",
+      appVersion: "V21",
       revision,
       recordCount: recordCount(payload),
       clientUpdatedAt: storedAt,
       updatedAt: serverTimestamp()
     });
     setCloudStatus("Cloud synced · " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}), "ok");
-    updateCloudOverview({cloudVersion:`V20 · r${revision}`,updatedAt:storedAt,cloudCount:recordCount(payload),localCount:recordCount(payload),compare:"Local and cloud record counts match"});
+    updateCloudOverview({cloudVersion:`V21 · r${revision}`,updatedAt:storedAt,cloudCount:recordCount(payload),localCount:recordCount(payload),compare:"Local and cloud record counts match"});
   });
   return cloudWriteQueue;
 };
