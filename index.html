@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#355844">
-<title>Yearly Planner — V21</title>
+<meta name="theme-color" content="#aaa6d5">
+<title>Yearly Planner — V22</title>
 <style>
 :root{
  --bg:#f4f1e8;--surface:#fffdf7;--surface2:#ebe6d8;--text:#26382d;--muted:#718074;
@@ -486,7 +486,7 @@ input,select,textarea{border-radius:11px}
 .priority-controls button{border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 @media(max-width:650px){.studio-display-settings{width:100%}.studio-display-settings .field{flex:1;min-width:0}.priority-row{grid-template-columns:30px minmax(0,1fr) auto}.priority-row .priority-controls{grid-column:2/-1;justify-content:flex-end}}
 
-/* YEARLY PLANNER V21 — refined workspace, calendar overview and task views */
+/* YEARLY PLANNER V22 — refined workspace, calendar overview and task views */
 .cloud-overview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;margin:-8px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
 .cloud-overview .cloud-overview-title{font-size:11px;font-weight:850;letter-spacing:.08em;color:var(--muted);margin-right:3px}
 .cloud-metric{display:grid;gap:2px;min-width:95px}.cloud-metric small{font-size:9px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em}.cloud-metric strong{font-size:12px;overflow-wrap:anywhere}
@@ -556,6 +556,62 @@ input,select,textarea{border-radius:11px}
 @media(max-width:700px){.task-board{grid-template-columns:1fr}.task-filters{min-width:100%}.task-filters input{min-width:100%}.task-filters select{flex:1}.task-view-toggle{width:100%}.task-view-toggle button{flex:1}.day-overview{align-self:flex-end;border-radius:20px 20px 0 0;max-height:88vh}.day-overview-stats{gap:6px}.day-overview-stat{padding:9px}.day-overview-stat strong{font-size:20px}}
 @media(min-width:701px) and (max-width:1050px){.app{grid-template-columns:210px minmax(0,1fr)}.task-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* V22 — lavender productivity game visual system */
+:root{--bg:#eeedf8;--surface:#fff;--surface2:#e8e7f5;--text:#302d49;--muted:#8582a3;--green:#40315f;--green2:#8d86c5;--green3:#e6e3fb;--brown:#aaa0d5;--brown2:#c9c4ed;--line:#dedcf0;--shadow:0 10px 30px rgba(67,58,111,.075);--lime:#c7f36a}
+[data-theme="dark"]{--bg:#211f32;--surface:#2d2941;--surface2:#393450;--text:#f2efff;--muted:#b4aecb;--green:#d8d1ff;--green2:#a69be6;--green3:#494365;--brown:#c5b7ef;--brown2:#8176b5;--line:#4a4563;--shadow:0 10px 30px rgba(0,0,0,.2);--lime:#c7f36a}
+body{background:var(--bg);letter-spacing:-.12px}
+.app{grid-template-columns:82px minmax(0,1fr);gap:0}
+.sidebar{background:#aaa6d5;color:#fff;padding:22px 12px;align-items:center;gap:18px}
+.brand{width:100%;padding:4px 0 16px;text-align:center;border-bottom:1px solid #ffffff55}
+.brand strong{font-size:0}.brand strong:after{content:"◉";font-size:27px;display:block}.brand span{display:none}
+.nav{width:100%;gap:9px}.nav button{justify-content:center;padding:12px 7px;border-radius:15px;font-size:0;min-height:46px;background:transparent}
+.nav button .ico{font-size:18px;width:auto}.nav button.active,.nav button:hover{background:#4a3a68;color:#fff;box-shadow:0 5px 14px #50436b35}
+.sidebar-note{display:none}
+main{padding:25px clamp(16px,3vw,42px) 50px;max-width:1600px;width:100%;margin:auto}
+.topbar{margin-bottom:24px}.topbar h1{font-size:clamp(24px,2.5vw,34px);font-weight:750;letter-spacing:-1.1px}
+.btn{border:0;background:var(--surface);border-radius:999px;padding:10px 17px;box-shadow:0 3px 12px #4a426b0b}
+.btn.primary{background:#44335f;color:#fff}.btn.soft{background:var(--green3);color:var(--text)}
+.card,.surface-panel,.quick-launch,.task-card,.month,.day,.doc-card{border:0;border-radius:20px;box-shadow:0 7px 24px rgba(72,63,120,.055)}
+.card{padding:19px}.stat-card{border-radius:19px;box-shadow:0 8px 22px #544c8210}
+.welcome-hero{background:linear-gradient(120deg,#aaa6d5,#8e89bf);border-radius:25px;box-shadow:0 16px 34px #625a9630;color:white;min-height:220px}
+.welcome-hero p,.welcome-hero .eyebrow{color:#f4f2ff}
+.hero-link{color:white}.hero-art{opacity:.6}
+.focus-card,.goal-intro{background:#aaa6d5;color:#fff;border-radius:20px}.focus-card p,.goal-intro p{color:#f3f0ff}
+input,select,textarea{border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.day{min-height:85px;background:var(--surface);border:1px solid var(--line);padding:8px;cursor:pointer}
+.day.today{border:2px solid var(--green2);background:var(--green3)}
+.day-event{background:#e4f5b8;color:#46542c;border-radius:7px}
+.mobile-nav{background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px)}
+.mobile-nav button.active{color:var(--green)}
+.task-card{padding:16px 17px;border:1px solid var(--line);box-shadow:0 5px 18px #514a7910}
+.task-card.completed{opacity:.7}
+.task-card-footer{border-color:var(--line)}
+.task-current-status{display:flex;align-items:center;gap:7px;margin:11px 0 7px;padding:8px 10px;border-radius:10px;background:var(--surface2);font-size:11px}
+.task-current-status small{margin-left:auto;color:var(--muted);font-size:10px}
+.task-status-dot{width:8px;height:8px;border-radius:50%;background:var(--green2);flex:none}
+.task-latest-comment{background:#f1f0fa;border-left:3px solid var(--green2);border-radius:9px;padding:9px 11px;margin:7px 0 10px;font-size:11px;color:#4b4665;max-width:none}
+.task-latest-comment small{display:block;color:#8984a2;margin-top:4px}
+.task-no-update{background:var(--surface2);color:var(--muted);border-left-color:var(--line)}.task-list-update{min-width:150px;max-width:240px;font-size:11px;white-space:normal}.task-list-update small{display:block;color:var(--muted);margin-top:3px}
+.task-status-select,.task-card-footer select{border-radius:999px}
+.planner-game-panel{background:linear-gradient(115deg,#a9a5d4,#8c87bf);color:white;border-radius:23px;padding:20px 22px;margin-bottom:18px;box-shadow:0 12px 28px #665e9830}
+.game-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.game-kicker{font-size:9px;letter-spacing:1.5px;font-weight:850;opacity:.8}
+.game-head h2{font-size:19px;margin:4px 0 2px}.game-head p{font-size:11px;margin:0;opacity:.82}
+.game-level-orb{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#c8f36c;color:#3e3b54;font-size:22px;font-weight:900;box-shadow:0 5px 15px #514b7c44;flex:none}
+.game-xp-track{height:10px;border-radius:99px;background:#ffffff55;overflow:hidden;margin-top:17px}
+.game-xp-track i{display:block;height:100%;border-radius:99px;background:#d2ff79;transition:width .35s}
+.game-xp-label{display:flex;justify-content:space-between;font-size:10px;margin-top:5px;opacity:.9}
+.game-achievements{margin-top:16px}
+.achievement-title{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:9px}
+.achievement-title span{font-size:10px;font-weight:600;opacity:.8}
+.achievement-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.achievement{background:#ffffff22;border:1px solid #ffffff35;border-radius:13px;padding:9px;min-width:0;display:grid;gap:3px}
+.achievement>span{font-size:19px}.achievement b{font-size:10px}.achievement small{font-size:9px;opacity:.8;line-height:1.25}.achievement em{font-size:8px;font-style:normal;font-weight:900;letter-spacing:.7px;color:#e5ffad}
+.achievement.locked{opacity:.52;filter:saturate(.4)}.achievement.locked em{color:#fff}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.achievement-row{grid-template-columns:repeat(2,minmax(0,1fr))}.achievement:last-child{grid-column:span 2}.planner-game-panel{padding:16px}.game-head h2{font-size:16px}.task-current-status{flex-wrap:wrap}.task-current-status small{width:100%;margin-left:15px}.day{min-height:60px}}
+@media(min-width:701px) and (max-width:1000px){.app{grid-template-columns:68px minmax(0,1fr)}.achievement-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -595,6 +651,7 @@ input,select,textarea{border-radius:11px}
  </section>
 
  <section class="page active" id="dashboard">
+  <div id="plannerGamePanel" class="planner-game-panel" aria-live="polite"></div>
   <div class="welcome-hero">
    <div class="hero-copy">
     <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL SPACE</div>
@@ -771,7 +828,7 @@ input,select,textarea{border-radius:11px}
  </section>
  <section class="page" id="updates">
   <div class="card"><div class="eyebrow">RELEASE NOTES</div><h2 style="font:500 27px Georgia,serif;margin:7px 0">What's new in Yearly Planner</h2><p class="muted">A record of improvements included in this release.</p>
-   <article class="update-entry"><h3>V21 — Refined workspace, calendar overview & task views</h3><p>Current release · 3 December 2026</p><ul><li>Added seven coordinated colour palettes with light and dark variants, while retaining the green-and-brown identity as the default.</li><li>Click any calendar date to open a clean daily overview of tasks, events and programmes, with quick-add actions.</li><li>Added card and list task views, quick completion controls and a separate collapsed Completed group.</li><li>Refined spacing, cards, buttons and responsive layouts for a calmer native-app feel across phone, tablet and desktop.</li><li>Kept the existing unified Quick add workflow and extended date-aware entry from the calendar.</li></ul></article><article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
+   <article class="update-entry"><h3>V22 — Gamified lavender workspace & visible task updates</h3><p>Current release · 3 December 2026</p><ul><li>Reworked the overall interface using the supplied lavender dashboard references, with soft purple surfaces, rounded panels and lime progress accents.</li><li>Added a planner XP and level system: completed tasks earn 50 XP, completed projects 150 XP and completed goals 200 XP. XP is calculated from existing records and does not alter your stored data.</li><li>Added five achievements: First Step, Momentum, Task Tamer, Project Finisher and Goal Getter.</li><li>Task cards now show the latest progress note, current status and last updated timestamp without opening the task history.</li><li>Task status changes now refresh the task list and dashboard immediately after saving.</li></ul></article><article class="update-entry"><h3>V21 — Refined workspace, calendar overview & task views</h3><p>Previous release · 3 December 2026</p><ul><li>Added seven coordinated colour palettes with light and dark variants, while retaining the green-and-brown identity as the default.</li><li>Click any calendar date to open a clean daily overview of tasks, events and programmes, with quick-add actions.</li><li>Added card and list task views, quick completion controls and a separate collapsed Completed group.</li><li>Refined spacing, cards, buttons and responsive layouts for a calmer native-app feel across phone, tablet and desktop.</li><li>Kept the existing unified Quick add workflow and extended date-aware entry from the calendar.</li></ul></article><article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
     <li>Expanded Android navigation to include every main desktop section, including Planning Studio, Settings & Backup and Updates.</li>
     <li>Added a cloud overview showing the current app version, stored cloud version, last stored time, and local versus cloud record totals.</li>
     <li>Added manual Sync Now and Refresh Status actions alongside automatic cloud sync after local saves.</li>
@@ -1082,7 +1139,14 @@ function remove(type,id){
  if(type==='account'&&(data.transactions||[]).some(t=>t.accountId===id||t.toAccountId===id)){toast('This account has linked transactions. Keep it to preserve history.');return}
  if(type==='loan'&&(data.transactions||[]).some(t=>t.loanId===id)){toast('This loan has linked repayments. Keep it to preserve history.');return}
  if(!confirm('Delete this item?'))return;let keys={event:'events',task:'tasks',project:'projects',goal:'goals',note:'notes',priority:'priorities',expense:'expenses',transaction:'transactions',account:'accounts',loan:'loans'};let key=keys[type];data[key]=(data[key]||[]).filter(x=>x.id!==id);save();toast('Deleted')}
-function renderDashboard(){const heroNow=new Date();if($('#heroWeekday'))$('#heroWeekday').textContent=heroNow.toLocaleDateString(undefined,{weekday:'long'}).toUpperCase();if($('#heroDate'))$('#heroDate').textContent=heroNow.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});let tasks=data.tasks,done=tasks.filter(t=>t.status==='Completed').length;$('#statTasks').textContent=tasks.length;$('#statDone').textContent=done;$('#statProjects').textContent=data.projects.filter(p=>p.status!=='Completed').length;let now=new Date(),end=new Date(now);end.setDate(end.getDate()+30);$('#statEvents').textContent=data.events.filter(e=>e.date&&new Date(e.date+'T23:59:59')>=now&&new Date(e.date+'T00:00:00')<=end).length;let pct=tasks.length?Math.round(done/tasks.length*100):0;$('#progressLabel').textContent=pct+'%';if($('#overallProgress'))$('#overallProgress').style.width=pct+'%';if($('#progressRing'))$('#progressRing').style.background=`conic-gradient(var(--green2) ${pct}%, var(--surface2) 0)`;$('#progressText').textContent=tasks.length?`${done} of ${tasks.length} tasks completed.`:'Add your first task to get started.';
+function renderDashboard(){const heroNow=new Date();
+ const completedAll=data.tasks.filter(t=>t.status==='Completed').length;
+ const xp=completedAll*50+(data.projects||[]).filter(p=>p.status==='Completed').length*150+(data.goals||[]).filter(g=>g.status==='Completed').length*200;
+ const level=Math.floor(xp/500)+1,levelXp=xp%500,levelPct=Math.round(levelXp/500*100);
+ const badges=[{name:'First Step',desc:'Complete your first task',ok:completedAll>=1,icon:'✦'},{name:'Momentum',desc:'Complete 5 tasks',ok:completedAll>=5,icon:'⚡'},{name:'Task Tamer',desc:'Complete 10 tasks',ok:completedAll>=10,icon:'🏅'},{name:'Project Finisher',desc:'Complete a project',ok:(data.projects||[]).some(p=>p.status==='Completed'),icon:'🚀'},{name:'Goal Getter',desc:'Complete a goal',ok:(data.goals||[]).some(g=>g.status==='Completed'),icon:'🎯'}];
+ const game=document.getElementById('plannerGamePanel');
+ if(game)game.innerHTML=`<div class="game-head"><div><span class="game-kicker">YOUR PLANNER JOURNEY</span><h2>Level ${level} · Momentum Builder</h2><p>${xp} XP earned · ${500-levelXp} XP to next level</p></div><div class="game-level-orb">${level}</div></div><div class="game-xp-track"><i style="width:${levelPct}%"></i></div><div class="game-xp-label"><span>${levelXp} / 500 XP</span><b>${levelPct}%</b></div><div class="game-achievements"><div class="achievement-title">Achievements <span>${badges.filter(b=>b.ok).length}/${badges.length} unlocked</span></div><div class="achievement-row">${badges.map(b=>`<div class="achievement ${b.ok?'unlocked':'locked'}"><span>${b.icon}</span><b>${b.name}</b><small>${b.desc}</small>${b.ok?'<em>UNLOCKED</em>':'<em>LOCKED</em>'}</div>`).join('')}</div></div>`;
+if($('#heroWeekday'))$('#heroWeekday').textContent=heroNow.toLocaleDateString(undefined,{weekday:'long'}).toUpperCase();if($('#heroDate'))$('#heroDate').textContent=heroNow.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});let tasks=data.tasks,done=tasks.filter(t=>t.status==='Completed').length;$('#statTasks').textContent=tasks.length;$('#statDone').textContent=done;$('#statProjects').textContent=data.projects.filter(p=>p.status!=='Completed').length;let now=new Date(),end=new Date(now);end.setDate(end.getDate()+30);$('#statEvents').textContent=data.events.filter(e=>e.date&&new Date(e.date+'T23:59:59')>=now&&new Date(e.date+'T00:00:00')<=end).length;let pct=tasks.length?Math.round(done/tasks.length*100):0;$('#progressLabel').textContent=pct+'%';if($('#overallProgress'))$('#overallProgress').style.width=pct+'%';if($('#progressRing'))$('#progressRing').style.background=`conic-gradient(var(--green2) ${pct}%, var(--surface2) 0)`;$('#progressText').textContent=tasks.length?`${done} of ${tasks.length} tasks completed.`:'Add your first task to get started.';
 let year=Number($('#overviewYear').value)||now.getFullYear();$('#monthGrid').innerHTML=Array.from({length:12},(_,i)=>{let count=data.events.filter(e=>e.date&&new Date(e.date+'T00:00:00').getFullYear()===year&&new Date(e.date+'T00:00:00').getMonth()===i).length;let taskCount=data.tasks.filter(t=>t.date&&new Date(t.date+'T00:00:00').getFullYear()===year&&new Date(t.date+'T00:00:00').getMonth()===i&&t.status!=='Completed').length;return `<button type="button" class="month month-link" data-month="${i}" aria-label="Open ${new Date(year,i,1).toLocaleDateString(undefined,{month:'long'})} calendar"><strong>${new Date(year,i,1).toLocaleDateString(undefined,{month:'long'})}</strong><small>◦ ${count} events</small><small>✓ ${taskCount} open tasks</small></button>`}).join('');
 let upcoming=data.events.filter(e=>e.date&&e.date>=now.toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);$('#upcomingList').innerHTML=upcoming.length?upcoming.map(e=>`<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${dateFmt(e.date)} ${e.time?'· '+esc(e.time):''}</div></div></div>`).join(''):'<div class="empty">No upcoming events yet.</div>'}
 const reminder=data.preferences?.gentleReminder||'Progress is built in the small things you do consistently.';if($('#gentleReminderText'))$('#gentleReminderText').textContent=reminder;if($('#gentleReminderInput')&&document.activeElement!==$('#gentleReminderInput'))$('#gentleReminderInput').value=reminder;
@@ -1093,8 +1157,11 @@ function statusStamp(ts){
 let taskViewMode=localStorage.getItem('ypTaskView')||'cards';
 function taskCard(t){
  const project=(data.projects||[]).find(p=>p.id===t.projectId),history=Array.isArray(t.statusHistory)?t.statusHistory:[];
+ const comments=Array.isArray(t.comments)?t.comments:[];
+ const latest=comments.length?comments[comments.length-1]:null;
  const done=t.status==='Completed';
- return `<article class="task-card ${done?'completed':''}"><div class="task-card-top"><input class="task-check" type="checkbox" ${done?'checked':''} aria-label="Mark ${esc(t.title)} completed" onchange="setTaskStatus('${t.id}',this.checked?'Completed':'In Progress')"><div class="task-card-title">${esc(t.title)}</div><span class="badge ${t.priority==='High'||t.priority==='Critical'?'brown':''}">${esc(t.priority||'Normal')}</span></div><div class="task-card-meta"><span>◷ ${dateFmt(t.date)}</span>${t.category?`<span>· ${esc(t.category)}</span>`:''}${project?`<span>· ${esc(project.title)}</span>`:''}</div>${t.description?`<div class="muted" style="font-size:12px">${esc(t.description)}</div>`:''}<div class="task-card-footer"><select aria-label="Task status" onchange="setTaskStatus('${t.id}',this.value)">${['Not Started','In Progress','On Hold','Completed','Dropped'].map(v=>`<option ${v===(t.status||'Not Started')?'selected':''}>${v}</option>`).join('')}</select><div class="task-card-actions"><button class="icon-btn" onclick="addTaskComment('${t.id}')" title="Add update">＋</button><button class="icon-btn" onclick="edit('task','${t.id}')">Edit</button><button class="icon-btn" onclick="remove('task','${t.id}')">×</button></div></div>${history.length?`<details class="task-history"><summary>${history.length} status update${history.length===1?'':'s'}</summary>${history.slice().reverse().map(h=>`<p><b>${esc(h.to||'')}</b> · ${statusStamp(h.at)}</p>`).join('')}</details>`:''}</article>`;
+ const stamp=v=>v?new Date(v).toLocaleString(undefined,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+ return `<article class="task-card ${done?'completed':''}"><div class="task-card-top"><input class="task-check" type="checkbox" ${done?'checked':''} aria-label="Mark ${esc(t.title)} completed" onchange="setTaskStatus('${t.id}',this.checked?'Completed':'In Progress')"><div class="task-card-title">${esc(t.title)}</div><span class="badge ${t.priority==='High'||t.priority==='Critical'?'brown':''}">${esc(t.priority||'Normal')}</span></div><div class="task-card-meta"><span>◷ ${dateFmt(t.date)}</span>${t.category?`<span>· ${esc(t.category)}</span>`:''}${project?`<span>· ${esc(project.title)}</span>`:''}</div>${t.description?`<div class="muted" style="font-size:12px">${esc(t.description)}</div>`:''}<div class="task-current-status"><span class="task-status-dot"></span><b>${esc(t.status||'Not Started')}</b><small>${t.updatedAt?'Updated '+stamp(t.updatedAt):'No recent status change'}</small></div>${latest?`<div class="task-latest-comment"><b>Latest update</b><div>${esc(latest.text||latest.comment||'')}</div><small>${stamp(latest.at||latest.date)}</small></div>`:`<div class="task-latest-comment task-no-update">No progress update added yet.</div>`}<div class="task-card-footer"><select aria-label="Task status" onchange="setTaskStatus('${t.id}',this.value)">${['Not Started','In Progress','On Hold','Completed','Dropped'].map(v=>`<option ${v===(t.status||'Not Started')?'selected':''}>${v}</option>`).join('')}</select><div class="task-card-actions"><button class="icon-btn" onclick="addTaskComment('${t.id}')" title="Add update">＋ Update</button><button class="icon-btn" onclick="edit('task','${t.id}')">Edit</button><button class="icon-btn" onclick="remove('task','${t.id}')">×</button></div></div>${history.length?`<details class="task-history"><summary>${history.length} status change${history.length===1?'':'s'} · View history</summary>${history.slice().reverse().map(h=>`<p><b>${esc(h.to||'')}</b> · ${statusStamp(h.at)}</p>`).join('')}</details>`:''}</article>`;
 }
 function renderTasks(){
  let q=$('#taskSearch').value.toLowerCase(),f=$('#taskFilter').value,sort=$('#taskSort').value;
@@ -1103,7 +1170,7 @@ function renderTasks(){
  const open=a.filter(t=>t.status!=='Completed'),completed=a.filter(t=>t.status==='Completed');
  $('#taskSummaryLine').textContent=`${open.length} active · ${completed.length} completed · ${data.tasks.length} total`;
  $$('[data-task-view]').forEach(b=>b.classList.toggle('active',b.dataset.taskView===taskViewMode));
- const renderGroup=(items)=>items.length?(taskViewMode==='cards'?`<div class="task-board">${items.map(taskCard).join('')}</div>`:`<div class="table-wrap"><table class="task-list-table"><thead><tr><th>Task</th><th>Due</th><th>Priority</th><th>Status</th><th>Actions</th></tr></thead><tbody>${items.map(t=>`<tr><td><strong>${esc(t.title)}</strong><div class="muted">${esc(t.category||'')}</div></td><td>${dateFmt(t.date)}</td><td>${esc(t.priority||'Normal')}</td><td><select style="width:auto" onchange="setTaskStatus('${t.id}',this.value)">${['Not Started','In Progress','On Hold','Completed','Dropped'].map(v=>`<option ${v===(t.status||'Not Started')?'selected':''}>${v}</option>`).join('')}</select></td><td><div class="row-actions"><button class="icon-btn" onclick="edit('task','${t.id}')">Edit</button><button class="icon-btn" onclick="remove('task','${t.id}')">×</button></div></td></tr>`).join('')}</tbody></table></div>`):'<div class="empty">No tasks in this group.</div>';
+ const renderGroup=(items)=>items.length?(taskViewMode==='cards'?`<div class="task-board">${items.map(taskCard).join('')}</div>`:`<div class="table-wrap"><table class="task-list-table"><thead><tr><th>Task</th><th>Due</th><th>Priority</th><th>Status</th><th>Latest update</th><th>Actions</th></tr></thead><tbody>${items.map(t=>`<tr><td><strong>${esc(t.title)}</strong><div class="muted">${esc(t.category||'')}</div></td><td>${dateFmt(t.date)}</td><td>${esc(t.priority||'Normal')}</td><td><select style="width:auto" onchange="setTaskStatus('${t.id}',this.value)">${['Not Started','In Progress','On Hold','Completed','Dropped'].map(v=>`<option ${v===(t.status||'Not Started')?'selected':''}>${v}</option>`).join('')}</select></td><td>${(()=>{const c=(t.comments||[]).slice(-1)[0];return c?`<div class="task-list-update">${esc(c.text||c.comment||'')}<small>${statusStamp(c.at||c.date)}</small></div>`:'<span class="muted">No update yet</span>'})()}</td><td><div class="row-actions"><button class="icon-btn" onclick="edit('task','${t.id}')">Edit</button><button class="icon-btn" onclick="remove('task','${t.id}')">×</button></div></td></tr>`).join('')}</tbody></table></div>`):'<div class="empty">No tasks in this group.</div>';
  $('#taskList').innerHTML=`<section><div class="section-head"><h3 style="font-size:14px;margin:0">To do <span class="muted">(${open.length})</span></h3></div>${renderGroup(open)}</section>${completed.length?`<details class="task-completed-group"><summary>Completed · ${completed.length} (kept out of the way)</summary>${renderGroup(completed)}</details>`:''}`;
 }
 window.addTaskComment=async id=>{
@@ -1113,11 +1180,13 @@ window.addTaskComment=async id=>{
  task.comments.push({text:textValue.trim(),at:new Date().toISOString()});
  task.updatedAt=new Date().toISOString();await save();toast('Task update saved with timestamp');
 };
-window.setTaskStatus=(id,status)=>{
+window.setTaskStatus=async(id,status)=>{
  const task=data.tasks.find(t=>t.id===id);if(!task||task.status===status)return;
  const now=new Date().toISOString();task.statusHistory=Array.isArray(task.statusHistory)?task.statusHistory:[];
  task.statusHistory.push({from:task.status||'Not Started',to:status,at:now});
- task.status=status;task.updatedAt=now;save();toast('Task status updated');
+ task.status=status;task.updatedAt=now;
+ const ok=await save();renderTasks();renderDashboard();
+ toast(ok?'Task status updated':'Status changed locally; sync/save needs attention');
 };
 function cards(type,arr,extra=''){let host=$('#'+type+'List');host.innerHTML=arr.length?arr.map(x=>`<div class="card"><div class="section-head"><h2>${esc(x.title)}</h2><div class="row-actions"><button class="icon-btn" onclick="edit('${type}','${x.id}')">Edit</button><button class="icon-btn" onclick="remove('${type}','${x.id}')">×</button></div></div><p class="muted" style="font-size:13px">${esc(x.description||'No description added.')}</p>${extra(x)}</div>`).join(''):'<div class="empty full">Nothing here yet. Add your first one.</div>'}
 function renderProjects(){
