@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#355844">
-<title>Yearly Planner — V6 Cloud Sync</title>
+<title>Yearly Planner — V20</title>
 <style>
 :root{
  --bg:#f4f1e8;--surface:#fffdf7;--surface2:#ebe6d8;--text:#26382d;--muted:#718074;
@@ -485,7 +485,24 @@ input,select,textarea{border-radius:11px}
 .priority-controls{display:flex;gap:5px}
 .priority-controls button{border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer}
 @media(max-width:650px){.studio-display-settings{width:100%}.studio-display-settings .field{flex:1;min-width:0}.priority-row{grid-template-columns:30px minmax(0,1fr) auto}.priority-row .priority-controls{grid-column:2/-1;justify-content:flex-end}}
+
+/* YEARLY PLANNER V20 — responsive parity, cloud status and release notes */
+.cloud-overview{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;margin:-8px 0 20px;background:var(--surface);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.cloud-overview .cloud-overview-title{font-size:11px;font-weight:850;letter-spacing:.08em;color:var(--muted);margin-right:3px}
+.cloud-metric{display:grid;gap:2px;min-width:95px}.cloud-metric small{font-size:9px;color:var(--muted);font-weight:750;text-transform:uppercase;letter-spacing:.06em}.cloud-metric strong{font-size:12px;overflow-wrap:anywhere}
+.cloud-overview .cloud-actions{display:flex;gap:7px;align-items:center;margin-left:auto;flex-wrap:wrap}.cloud-overview .btn{padding:8px 11px}
+#cloudCompare{font-size:10px;font-weight:800;padding:6px 9px;border-radius:30px;background:var(--surface2);color:var(--muted)}
+#cloudCompare.ok{background:var(--green3);color:var(--green)}#cloudCompare.warn{background:#f4ead5;color:#8b652d}[data-theme="dark"] #cloudCompare.warn{background:#51432d;color:#f0cf8e}
+.update-entry{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:10px 0}.update-entry h3{margin:0 0 5px;font:500 19px Georgia,serif}.update-entry p,.update-entry li{font-size:12px;color:var(--muted);line-height:1.6}.update-entry ul{margin:8px 0 0;padding-left:19px}
+.mobile-nav{justify-content:flex-start!important;gap:4px;padding-left:8px!important;padding-right:8px!important;overflow-x:auto!important;overscroll-behavior-x:contain;scrollbar-width:none}
+.mobile-nav::-webkit-scrollbar{display:none}.mobile-nav button{flex:0 0 auto;min-width:64px;padding:4px 7px;white-space:nowrap}
+@media(max-width:900px){.app{grid-template-columns:190px minmax(0,1fr)}main{padding-left:18px;padding-right:18px}.dashboard-main-grid{grid-template-columns:1fr}.dashboard-right{grid-template-columns:repeat(2,minmax(0,1fr))}.upcoming-panel{grid-row:span 2}.studio-entry{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-entry .entry-notes{grid-column:1/-1}}
+@media(max-width:650px){.cloud-overview{align-items:flex-start;gap:9px;margin:0 0 14px;padding:11px}.cloud-overview-title{width:100%}.cloud-metric{min-width:calc(50% - 8px);flex:1}.cloud-overview .cloud-actions{width:100%;margin:2px 0 0}.cloud-overview .cloud-actions .btn{flex:1}.dashboard-right{grid-template-columns:1fr}.upcoming-panel{grid-row:auto}.mobile-nav{bottom:0}.mobile-nav button{font-size:9px;min-width:61px}.mobile-nav span{font-size:17px}main{padding-bottom:100px}.topbar{align-items:flex-start}.topbar .actions{gap:6px}}
+@media(min-width:651px) and (max-width:1100px){.app{grid-template-columns:190px minmax(0,1fr)}.v3-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid{grid-template-columns:1fr}.dashboard-right{grid-template-columns:repeat(2,minmax(0,1fr))}.upcoming-panel{grid-row:span 2}.studio-showcase{grid-template-columns:1fr 1fr}}
+@media(max-width:820px) and (min-width:651px){.sidebar{padding:20px 10px}.nav button{padding:10px 9px;font-size:11px}.brand strong{font-size:19px}main{padding:18px 16px 35px}.welcome-hero{min-height:225px}.hero-art{transform:translateY(-50%) scale(.68);right:-28px;opacity:.48}.studio-template-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <div class="app">
@@ -502,6 +519,7 @@ input,select,textarea{border-radius:11px}
     <button data-page="reports"><span class="ico">▥</span>Reports</button>
   <button data-page="notes"><span class="ico">✎</span>Notes</button>
   <button data-page="settings"><span class="ico">⚙</span>Settings & Backup</button>
+  <button data-page="updates"><span class="ico">✦</span>Updates</button>
  </nav>
  <div class="sidebar-note">A softer way to stay on track.<br><br>Changes are saved automatically on this device.</div>
 </aside>
@@ -510,6 +528,16 @@ input,select,textarea{border-radius:11px}
   <div><h1 id="pageTitle">Your year at a glance</h1><div class="subtitle" id="pageSubtitle">A calm space to plan, focus and follow through.</div></div>
   <div class="actions"><div class="cloud-account"><span id="cloudStatus" class="cloud-status">Cloud: signed out</span><button class="btn" id="cloudBtn" type="button">Sign in with Google</button></div><button class="btn" id="themeBtn">☾ Dark</button><button class="btn primary" id="quickAdd">＋ Quick add</button></div>
  </header>
+ <section class="cloud-overview" aria-label="Cloud sync overview">
+  <span class="cloud-overview-title">CLOUD & DATA STATUS</span>
+  <div class="cloud-metric"><small>Current version</small><strong>V20</strong></div>
+  <div class="cloud-metric"><small>Cloud version</small><strong id="cloudVersionValue">Not checked</strong></div>
+  <div class="cloud-metric"><small>Last stored</small><strong id="cloudStoredValue">—</strong></div>
+  <div class="cloud-metric"><small>Local records</small><strong id="localRecordCount">—</strong></div>
+  <div class="cloud-metric"><small>Cloud records</small><strong id="cloudRecordCount">—</strong></div>
+  <span id="cloudCompare">Sign in to compare</span>
+  <div class="cloud-actions"><button class="btn" id="cloudSyncBtn" type="button">↻ Sync now</button><button class="btn" id="cloudRefreshBtn" type="button">Refresh status</button></div>
+ </section>
 
  <section class="page active" id="dashboard">
   <div class="welcome-hero">
@@ -517,7 +545,7 @@ input,select,textarea{border-radius:11px}
     <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL SPACE</div>
     <h2>Make room for<br><em>what matters.</em></h2>
     <p>A thoughtful place to bring your plans, priorities and everyday moments together.</p>
-    <div class="hero-actions"><button class="btn hero-btn" data-goto="planning">Plan my day <span>↗</span></button><button class="hero-link" data-goto="calendar">Open calendar <span>→</span></button></div>
+    <div class="hero-actions"><button class="hero-link" data-goto="calendar">Open calendar <span>→</span></button></div>
    </div>
    <div class="hero-art" aria-hidden="true">
     <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
@@ -615,7 +643,6 @@ input,select,textarea{border-radius:11px}
  <section class="page" id="notes">
   <div class="card"><div class="section-head"><h2>Notes & ideas</h2><button class="btn primary" data-add="note">＋ New note</button></div><div id="noteList" class="grid two"></div></div>
  </section>
- <section class="page" id="planning" hidden><div id="quarterSummary" hidden></div><select id="quarterSelect" hidden><option value="0">Q1</option></select></section>
  <section class="page" id="budget">
   <div class="budget-hero">
    <div><span class="eyebrow">MONEY, WITH MORE CLARITY</span><h2>Give every ringgit<br><em>a little direction.</em></h2><p>Plan allocations, record spending and see where your money goes.</p></div>
@@ -683,14 +710,26 @@ input,select,textarea{border-radius:11px}
      <button class="palette-choice" data-palette="sage">🌿 Sage & cream</button><button class="palette-choice" data-palette="ocean">🌊 Ocean & mist</button><button class="palette-choice" data-palette="lavender">✿ Lavender & blush</button><button class="palette-choice" data-palette="terracotta">☀ Terracotta & sand</button>
     </div><div class="theme-mode-row"><button class="btn" id="lightChoice">☀ Light mode</button><button class="btn" id="darkChoice">☾ Dark mode</button></div></div>
    <div class="card"><h2 style="margin-top:0">Gentle reminder</h2><p class="muted">Write a short reminder that will appear on your Overview.</p><div class="field"><label for="gentleReminderInput">Your reminder</label><textarea id="gentleReminderInput" maxlength="240" placeholder="A gentle reminder for yourself…"></textarea></div><button class="btn primary" id="saveGentleReminder" type="button" style="margin-top:10px">Save reminder</button></div>
-   <div class="card"><h2 style="margin-top:0">Your data</h2><p class="muted">Your planner saves locally on this device and, after Google sign-in, synchronises planner records to your private Firebase account. Wait for the save/sync confirmation before refreshing. Export a backup regularly.</p><div class="toolbar"><button class="btn primary" id="exportBtn">↓ Export backup</button><label class="btn" for="importFile">↑ Import backup</label><input id="importFile" type="file" accept=".json,application/json" hidden></div><button class="btn danger" id="clearBtn">Clear all planner data</button><div class="storage-panel"><div class="storage-panel-head"><strong>Storage health</strong><button class="btn" type="button" id="checkStorageBtn">Check again</button></div><div id="storageStatus" class="storage-status">Checking browser storage…</div><div id="storageDetails" class="muted storage-details">Storage is kept separately for each website origin and browser profile.</div></div></div>
+   <div class="card"><h2 style="margin-top:0">Your data</h2><p class="muted">Your planner saves locally on this device and, after Google sign-in, synchronises planner records to your private Firebase account. The cloud overview at the top compares local and cloud record totals. Backup imports merge safely: duplicates are skipped and conflicting records are preserved separately.</p><div class="toolbar"><button class="btn primary" id="exportBtn">↓ Export backup</button><label class="btn" for="importFile">↑ Import backup</label><input id="importFile" type="file" accept=".json,application/json" hidden></div><button class="btn danger" id="clearBtn">Clear all planner data</button><div class="storage-panel"><div class="storage-panel-head"><strong>Storage health</strong><button class="btn" type="button" id="checkStorageBtn">Check again</button></div><div id="storageStatus" class="storage-status">Checking browser storage…</div><div id="storageDetails" class="muted storage-details">Storage is kept separately for each website origin and browser profile.</div></div></div>
   </div>
   <div class="card" style="margin-top:15px"><h2 style="margin-top:0">Using your planner</h2><ul class="muted"><li>Use Quick add to create tasks, events, projects, goals, notes, budget allocations, transactions, accounts and loans.</li><li>Use Calendar for dated events and Tasks for actions you need to complete.</li><li>Planner records are stored in IndexedDB where supported. Export a backup before clearing browser data or changing devices. Budget allocations, transactions, accounts and loans are included. Loan repayments are calculated from their transaction history.</li><li>This is an offline-friendly single-file planner. Local records remain available on this device; when signed in, planner records synchronise to your private Firebase account. Uploaded document files remain on this device and are not included in cloud sync.</li><li>If embedded in Google Sites, keep using the same published embed URL, browser and device. Browser storage may be partitioned or restricted inside embedded pages. Export backups regularly; publishing a new URL or clearing site data may make the old local records unavailable.</li></ul></div>
  </section>
+ <section class="page" id="updates">
+  <div class="card"><div class="eyebrow">RELEASE NOTES</div><h2 style="font:500 27px Georgia,serif;margin:7px 0">What's new in Yearly Planner</h2><p class="muted">A record of improvements included in this release.</p>
+   <article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
+    <li>Expanded Android navigation to include every main desktop section, including Planning Studio, Settings & Backup and Updates.</li>
+    <li>Added a cloud overview showing the current app version, stored cloud version, last stored time, and local versus cloud record totals.</li>
+    <li>Added manual Sync Now and Refresh Status actions alongside automatic cloud sync after local saves.</li>
+    <li>Removed the standalone Plan My Day shortcut and hidden page; daily items remain visible on Overview and Calendar.</li>
+    <li>Backup imports now merge safely, skip exact duplicates and preserve conflicting records instead of replacing existing collections.</li>
+   </ul></article>
+   <article class="update-entry"><h3>Earlier features retained</h3><p>Existing Planning Studio, tasks, projects, goals, calendar, budget, accounts, loans, reports, notes, themes, local IndexedDB storage and Google sign-in remain part of the application.</p></article>
+  </div>
+ </section>
 </main>
 </div>
-<nav class="mobile-nav" id="mobileNav">
- <button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="calendar"><span>▦</span>Calendar</button><button data-page="tasks"><span>✓</span>Tasks</button><button data-page="projects"><span>▤</span>Projects</button><button data-page="goals"><span>◎</span>Goals</button><button data-page="budget"><span>¤</span>Budget</button><button data-page="reports"><span>▥</span>Reports</button><button data-page="notes"><span>✎</span>Notes</button>
+<nav class="mobile-nav" id="mobileNav" aria-label="Main navigation">
+ <button class="active" data-page="dashboard"><span>⌂</span>Home</button><button data-page="calendar"><span>▦</span>Calendar</button><button data-page="plannerStudio"><span>▣</span>Studio</button><button data-page="tasks"><span>✓</span>Tasks</button><button data-page="projects"><span>▤</span>Projects</button><button data-page="goals"><span>◎</span>Goals</button><button data-page="budget"><span>¤</span>Budget</button><button data-page="reports"><span>▥</span>Reports</button><button data-page="notes"><span>✎</span>Notes</button><button data-page="settings"><span>⚙</span>Settings</button><button data-page="updates"><span>✦</span>Updates</button>
 </nav>
 <div class="modal-backdrop" id="modalBackdrop">
  <div class="modal v4-modal">
@@ -714,6 +753,7 @@ input,select,textarea{border-radius:11px}
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='yearlyPlannerTablet_v1';
+const APP_VERSION='V20';
 const EMPTY_DATA=()=>({tasks:[],events:[],projects:[],goals:[],notes:[],priorities:[],expenses:[],transactions:[],accounts:[],loans:[],plannerSheets:[],preferences:{gentleReminder:'Progress is built in the small things you do consistently.'}});
 let data=load(), currentPage='dashboard', calendarDate=new Date(), editing=null, formType=null;
 ['priorities','expenses','transactions','accounts','loans','plannerSheets'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
@@ -859,7 +899,7 @@ function dateFmt(d){if(!d)return 'No date';return new Date(d+'T00:00:00').toLoca
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
 function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ypTheme',t);$('#themeBtn').textContent=t==='dark'?'☀ Light':'☾ Dark'}
 function setPalette(p){document.documentElement.dataset.palette=p;localStorage.setItem('ypPalette',p);$$('.palette-choice').forEach(b=>b.classList.toggle('active',b.dataset.palette===p))}
-function navigate(page){currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let names={dashboard:['Your year at a glance','A calm space to plan, focus and follow through.'],calendar:['Calendar','See your commitments across the year.'],plannerStudio:['Planning Studio','Daily, weekly, monthly and time-based planning sheets.'],tasks:['Tasks','Turn plans into clear next actions.'],projects:['Projects','Keep related work organised in one place.'],goals:['Annual goals','Give your year direction and measure progress.'],notes:['Notes & ideas','Keep useful thoughts close at hand.'],planning:['My Day','Your daily agenda.'],budget:['Budget','Track accounts, loans, cash flow, allocations and balances.'],documents:['Document Library',''],reports:['Reports & Analytics','Review progress and export records.'],settings:['Settings & backup','Customise your planner and protect your data.']};$('#pageTitle').textContent=names[page][0];$('#pageSubtitle').textContent=names[page][1];}
+function navigate(page){currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let names={dashboard:['Your year at a glance','A calm space to plan, focus and follow through.'],calendar:['Calendar','See your commitments across the year.'],plannerStudio:['Planning Studio','Daily, weekly, monthly and time-based planning sheets.'],tasks:['Tasks','Turn plans into clear next actions.'],projects:['Projects','Keep related work organised in one place.'],goals:['Annual goals','Give your year direction and measure progress.'],notes:['Notes & ideas','Keep useful thoughts close at hand.'],budget:['Budget','Track accounts, loans, cash flow, allocations and balances.'],documents:['Document Library',''],reports:['Reports & Analytics','Review progress and export records.'],settings:['Settings & backup','Customise your planner and protect your data.'],updates:['Updates','See what has changed in Yearly Planner.']};$('#pageTitle').textContent=names[page][0];$('#pageSubtitle').textContent=names[page][1];}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.goto)));
 function activateOverviewCard(el,action){
@@ -1264,7 +1304,7 @@ window.downloadPlannerFile=async id=>{const db=await fileDB(),r=await new Promis
 window.deletePlannerFile=async id=>{if(!confirm('Delete this document?'))return;const db=await fileDB(),tx=db.transaction('files','readwrite');tx.objectStore('files').delete(id);tx.oncomplete=renderDocuments};
 /* Legacy document upload handler disabled because the Documents UI was removed. */
 $('#budgetPeriod').addEventListener('change',()=>{let custom=$('#budgetPeriod').value==='custom';$('#budgetFrom').hidden=!custom;$('#budgetTo').hidden=!custom;renderBudget()});$('#budgetFrom').addEventListener('change',renderBudget);$('#budgetTo').addEventListener('change',renderBudget);
-/* Documents section removed from the interface; legacy document data is left untouched. */$('#quarterSelect').addEventListener('change',renderPlanning);
+/* Documents and legacy Plan My Day section are not part of the V20 interface. */
 $('#csvExport').onclick=()=>{const rows=[['Type','Title','Date','Status','Priority'],...data.tasks.map(x=>['Task',x.title,x.date,x.status,x.priority]),...data.events.map(x=>['Event',x.title,x.date,'',''])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='yearly-planner-report.csv';a.click();URL.revokeObjectURL(a.href)};
 
 
@@ -1529,12 +1569,12 @@ $('#studioPeriod')?.addEventListener('change',renderPlannerStudio);
 
 
 
-function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderPlanning();renderBudget();renderReports();renderPlannerStudio()}
+function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderBudget();renderReports();renderPlannerStudio();const count=['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans','plannerSheets'].reduce((n,k)=>n+(Array.isArray(data[k])?data[k].length:0),0);const el=$('#localRecordCount');if(el)el.textContent=String(count)}
 $('#taskSearch').addEventListener('input',renderTasks);$('#taskFilter').addEventListener('change',renderTasks);$('#taskSort').addEventListener('change',renderTasks);
 $('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
 let yr=$('#overviewYear');for(let y=new Date().getFullYear()-2;y<=new Date().getFullYear()+5;y++)yr.add(new Option(y,y));yr.value=new Date().getFullYear();yr.onchange=renderDashboard;
 $('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('#lightChoice').onclick=()=>setTheme('light');$('#darkChoice').onclick=()=>setTheme('dark');$$('.palette-choice').forEach(b=>b.onclick=()=>setPalette(b.dataset.palette));$('#checkStorageBtn').onclick=updateStorageInfo;
-$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:5.5,exported:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearly-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:20,appVersion:'V20',exported:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearly-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
 $('#importFile').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
  const keys=['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans','plannerSheets'];
@@ -1548,21 +1588,46 @@ $('#importFile').onchange=async e=>{
   const incoming=parsed.data&&typeof parsed.data==='object'?parsed.data:parsed;
   const recognised=keys.filter(k=>Array.isArray(incoming[k]));
   if(!recognised.length)throw new Error('This JSON does not contain planner data. Please select a Yearly Planner backup.');
-  // Preserve collections omitted by older backup versions; replace only collections present.
+  // V20 safe import: merge by ID, skip exact duplicates, preserve ID collisions as separate records.
   const next={...EMPTY_DATA(),...data};
-  keys.forEach(k=>{if(Array.isArray(incoming[k]))next[k]=incoming[k]});
+  let added=0,duplicates=0,collisions=0;
+  const stable=value=>{if(Array.isArray(value))return '['+value.map(stable).join(',')+']';if(value&&typeof value==='object')return '{'+Object.keys(value).sort().map(k=>JSON.stringify(k)+':'+stable(value[k])).join(',')+'}';return JSON.stringify(value)};
+  if(incoming.preferences&&typeof incoming.preferences==='object')next.preferences={...(next.preferences||{}),...incoming.preferences};
+  for(const k of keys){
+   if(!Array.isArray(incoming[k]))continue;
+   const current=Array.isArray(next[k])?next[k].slice():[];
+   const exact=new Set(current.map(item=>stable(item)));
+   const byId=new Map(current.filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
+   for(const raw of incoming[k]){
+    if(!raw||typeof raw!=='object')continue;
+    const signature=stable(raw);
+    if(exact.has(signature)){duplicates++;continue;}
+    const id=raw.id==null?'':String(raw.id);
+    if(id&&byId.has(id)){
+     // Same ID but different content: retain both; never silently overwrite the current record.
+     const copy={...raw,id:uid()+'-import',importedCollisionOf:id};
+     current.push(copy);byId.set(String(copy.id),copy);exact.add(stable(copy));collisions++;added++;
+    }else{
+     const copy={...raw};
+     if(!id)copy.id=uid()+'-import';
+     current.push(copy);if(copy.id!=null)byId.set(String(copy.id),copy);exact.add(stable(raw));added++;
+    }
+   }
+   next[k]=current;
+  }
   const previous=data;data=next;
   renderAll();
   const saved=await persistData();
   if(!saved){data=previous;renderAll();throw new Error('The backup was read, but this browser could not save it. Free browser storage or export a backup before retrying.')}
   renderAll();
-  toast('Backup imported successfully');
+  toast(`Backup merged · ${added} added · ${duplicates} duplicates skipped · ${collisions} ID conflicts preserved`);
+  alert(`Backup import complete.\n\nNew records added: ${added}\nExact duplicates skipped: ${duplicates}\nConflicting records preserved separately: ${collisions}\n\nYour previous planner records were retained.`);
  }catch(err){
   console.error('Yearly Planner import error:',err);
   alert('Import failed: '+(err?.message||'Unknown error')+' Your existing planner data has not been intentionally cleared.');
  }finally{e.target.value=''}
 };
-$('#clearBtn').onclick=()=>{if(confirm('This permanently clears all planner data stored in this browser. Export a backup first if you may need it. Continue?')){data={tasks:[],events:[],projects:[],goals:[],notes:[],priorities:[],expenses:[],transactions:[],accounts:[],loans:[]};save();toast('Planner data cleared')}};
+$('#clearBtn').onclick=()=>{if(confirm('This permanently clears all planner data stored in this browser. Export a backup first if you may need it. Continue?')){data=EMPTY_DATA();save();toast('Planner data cleared')}};
 // V6.2 bridge: expose the local planner API before UI startup.
 // This ensures the Firebase module can still reach storage even if a later
 // rendering/startup step encounters a browser-specific issue.
@@ -1623,6 +1688,7 @@ function setCloudStatus(message, kind = "") {
 }
 window.firebaseCloudSetStatus = setCloudStatus;
 window.firebaseCloudUser = null;
+window.firebaseCloudLocalVersion = "V20";
 
 function plannerDoc(uid) {
   return doc(db, "users", uid, "planner", "main");
@@ -1658,16 +1724,54 @@ function mergeCollections(localData, cloudData) {
   return merged;
 }
 
+function recordCount(payload={}) {
+  return ["tasks","events","projects","goals","notes","priorities","expenses","transactions","accounts","loans","plannerSheets"].reduce((n,k)=>n+(Array.isArray(payload[k])?payload[k].length:0),0);
+}
+function displayStored(value) {
+  if (!value) return "Not stored yet";
+  const date = value.toDate ? value.toDate() : new Date(value);
+  return Number.isNaN(date.getTime()) ? "Not available" : date.toLocaleString([], {dateStyle:"medium",timeStyle:"short"});
+}
+function updateCloudOverview({cloudVersion,updatedAt,cloudCount,localCount,compare}={}) {
+  const $id=id=>document.getElementById(id);
+  if($id("cloudVersionValue"))$id("cloudVersionValue").textContent=cloudVersion||"Not available";
+  if($id("cloudStoredValue"))$id("cloudStoredValue").textContent=displayStored(updatedAt);
+  if($id("cloudRecordCount"))$id("cloudRecordCount").textContent=Number.isFinite(cloudCount)?String(cloudCount):"—";
+  if($id("localRecordCount"))$id("localRecordCount").textContent=Number.isFinite(localCount)?String(localCount):"—";
+  const badge=$id("cloudCompare");
+  if(badge){badge.textContent=compare||"Sign in to compare";badge.className=compare==="Local and cloud record counts match"?"ok":(compare?"warn":"");}
+}
+window.firebaseCloudOverviewRefresh = async () => {
+  if(!currentUser)return;
+  const bridge=await waitForPlannerBridge();
+  const local=bridge.getData()||{};
+  const snap=await getDoc(plannerDoc(currentUser.uid));
+  if(!snap.exists()||!snap.data()?.data){updateCloudOverview({cloudVersion:"No cloud copy",updatedAt:null,cloudCount:0,localCount:recordCount(local),compare:"Cloud backup not created"});return;}
+  const cloud=snap.data(), cloudCount=recordCount(cloud.data), localCount=recordCount(local);
+  const compare=cloudCount===localCount?"Local and cloud record counts match":localCount>cloudCount?"More records on this device":"More records in cloud";
+  updateCloudOverview({cloudVersion:`${cloud.appVersion||"Legacy"} · r${cloud.revision||1}`,updatedAt:cloud.updatedAt||cloud.clientUpdatedAt,cloudCount,localCount,compare});
+};
 window.firebaseCloudSave = async (snapshot) => {
   if (!currentUser) return;
   const payload = JSON.parse(snapshot);
+  const uidAtQueue=currentUser.uid;
   cloudWriteQueue = cloudWriteQueue.then(async () => {
-    await setDoc(plannerDoc(currentUser.uid), {
+    if(!currentUser||currentUser.uid!==uidAtQueue) return;
+    const ref=plannerDoc(uidAtQueue);
+    const previous=await getDoc(ref);
+    const revision=(Number(previous.data()?.revision)||0)+1;
+    const storedAt=new Date().toISOString();
+    await setDoc(ref, {
       data: payload,
       schemaVersion: 1,
+      appVersion: "V20",
+      revision,
+      recordCount: recordCount(payload),
+      clientUpdatedAt: storedAt,
       updatedAt: serverTimestamp()
     });
     setCloudStatus("Cloud synced · " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}), "ok");
+    updateCloudOverview({cloudVersion:`V20 · r${revision}`,updatedAt:storedAt,cloudCount:recordCount(payload),localCount:recordCount(payload),compare:"Local and cloud record counts match"});
   });
   return cloudWriteQueue;
 };
@@ -1724,11 +1828,13 @@ async function handleSignedIn(user) {
       const reconciled = mergeCollections(localData, snap.data().data);
       const saved = await bridge.replaceData(reconciled);
       if (!saved) throw new Error("Could not save the merged planner data locally.");
-      setCloudStatus("Connected · cloud data loaded", "ok");
+      setCloudStatus("Connected · local and cloud records reconciled", "ok");
+      await window.firebaseCloudOverviewRefresh();
     } else {
       const initial = JSON.stringify(localData);
       await window.firebaseCloudSave(initial);
       setCloudStatus("Connected · first cloud backup created", "ok");
+      await window.firebaseCloudOverviewRefresh();
     }
   } catch (error) {
     console.error("Firebase initial sync error:", error);
@@ -1744,6 +1850,34 @@ cloudBtn?.addEventListener("click", async () => {
   } else {
     await signIn();
   }
+});
+
+const cloudSyncBtn=document.getElementById("cloudSyncBtn");
+const cloudRefreshBtn=document.getElementById("cloudRefreshBtn");
+cloudSyncBtn?.addEventListener("click",async()=>{
+  if(!currentUser){alert("Sign in with Google first to synchronise your planner.");return;}
+  try{
+    setCloudStatus("Synchronising planner…");
+    const bridge=await waitForPlannerBridge();
+    const local=bridge.getData()||{};
+    const ref=plannerDoc(currentUser.uid),snap=await getDoc(ref);
+    if(snap.exists()&&snap.data()?.data){
+      const merged=mergeCollections(local,snap.data().data);
+      const ok=await bridge.replaceData(merged);
+      if(!ok)throw new Error("Could not save the merged records locally.");
+    }else{
+      await window.firebaseCloudSave(JSON.stringify(local));
+    }
+    // replaceData persists and triggers cloud save; wait for queued writes then refresh metadata.
+    await cloudWriteQueue;
+    await window.firebaseCloudOverviewRefresh();
+    setCloudStatus("Sync complete", "ok");
+  }catch(error){console.error("Manual cloud sync failed",error);setCloudStatus("Sync failed", "error");alert("Sync failed: "+(error?.message||error));}
+});
+cloudRefreshBtn?.addEventListener("click",async()=>{
+  if(!currentUser){updateCloudOverview({localCount:0,cloudCount:NaN,compare:"Sign in to compare"});return;}
+  try{await window.firebaseCloudOverviewRefresh();setCloudStatus("Cloud status refreshed","ok");}
+  catch(error){setCloudStatus("Could not refresh cloud status","error");console.error(error);}
 });
 
 getRedirectResult(auth).catch(error => {
@@ -1764,9 +1898,12 @@ onAuthStateChanged(auth, async user => {
     cloudBtn.textContent = "Sign in with Google";
     cloudBtn.title = "Sign in to synchronise planner records privately";
     setCloudStatus("Cloud: signed out");
+    const local=window.__yearlyPlannerBridge?.getData?.()||{};
+    updateCloudOverview({localCount:recordCount(local),cloudCount:NaN,compare:"Sign in to compare"});
   }
 });
 </script>
 
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(e=>console.warn("PWA service worker registration failed",e)));}</script>
 </body>
 </html>
