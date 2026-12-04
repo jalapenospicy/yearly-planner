@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#aaa6d5">
-<title>Yearly Planner — V22.1</title>
+<meta name="theme-color" content="#294b3a">
+<title>Yearly Planner — V22.2</title>
 <style>
 :root{
  --bg:#f4f1e8;--surface:#fffdf7;--surface2:#ebe6d8;--text:#26382d;--muted:#718074;
@@ -613,7 +613,7 @@ input,select,textarea{border:1px solid var(--line);border-radius:13px;background
 @media(min-width:701px) and (max-width:1000px){.app{grid-template-columns:68px minmax(0,1fr)}.achievement-row{grid-template-columns:repeat(5,minmax(0,1fr))}}
 
 
-/* V22.1 — cohesive workspace and interaction refinement */
+/* V22.2 — cohesive workspace and interaction refinement */
 :root{--bg:#f4f3fb;--surface:#fff;--surface2:#f0eff8;--text:#29263f;--muted:#77748f;--green:#40315f;--green2:#8982c4;--green3:#e9e7fb;--brown:#aaa0d5;--brown2:#c9c4ed;--line:#e4e1f0;--shadow:0 8px 26px rgba(57,48,99,.055);--lime:#c7f36a}
 [data-theme="dark"]{--bg:#1c1a2a;--surface:#27243a;--surface2:#343149;--text:#f3f0ff;--muted:#aaa5c2;--green:#ddd6ff;--green2:#a69be6;--green3:#403b5c;--brown:#c5b7ef;--brown2:#8176b5;--line:#45405e;--shadow:0 9px 26px rgba(0,0,0,.22)}
 html{scroll-behavior:smooth}body{background:radial-gradient(ellipse at 90% -10%,rgba(174,168,224,.16),transparent 34%),var(--bg);font-size:14px;line-height:1.5;letter-spacing:0}
@@ -649,6 +649,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:650px){.app{display:block}.sidebar{display:none}.topbar{position:relative;top:auto;margin:0 0 16px;padding:4px 0 12px;flex-wrap:wrap}.topbar>div:first-child{width:100%}.topbar .actions{width:100%;justify-content:flex-start}.workspace-toggle{display:none}.cloud-overview{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:16px}.cloud-overview-title{grid-column:1/-1}.cloud-actions{grid-column:1/-1;display:flex;flex-wrap:wrap}.welcome-hero{min-height:205px;padding:20px}.hero-art{right:-70px;opacity:.28}.hero-date{right:16px;bottom:14px}.stats{gap:8px}.stat-card{min-height:105px;padding:12px}.stat-num{font-size:25px}.dashboard-main-grid{grid-template-columns:1fr}.task-toolbar{display:grid}.task-filters{display:grid;grid-template-columns:1fr 1fr}.task-filters input{grid-column:1/-1}.task-view-toggle{width:100%}.command-backdrop{padding-top:8vh}.command-footer{flex-wrap:wrap}.day-overview-actions{justify-content:stretch}.day-overview-actions .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+
+/* V22.2: budget surfaces follow the selected planner palette. */
+#budget .budget-hero{background:linear-gradient(112deg,var(--surface2),var(--green3,var(--surface2)) 58%,var(--surface));color:var(--text);border:1px solid var(--line)}
+#budget .budget-hero p{color:var(--muted)}
+#budget .budget-hero-mark{border-color:var(--green2)}
+#budget .budget-hero-mark:before,#budget .budget-hero-mark:after{border-color:var(--green2)}
+#budget .budget-hero-mark b{background:var(--green);color:#fff}
+#budget .budget-stats .stat-card{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
+#budget .budget-stats .stat-foot,#budget .budget-stats .stat-top{color:var(--muted)}
+#budget .budget-stats .stat-num{color:var(--green)}
+#budget .budget-chart-card,#budget .budget-trend-card,#budget .budget-record-card{background:var(--surface);color:var(--text);border:1px solid var(--line)}
+#budget .trend-bar-wrap{background:var(--surface2)}
+#budget .trend-bar-wrap i{background:var(--green2)}
+#budget .category-bar{background:var(--surface2)}
+#budget .category-bar i{background:var(--green2)}
+#budget .budget-hero-mark span{color:var(--green)}
+.palette-choice.active,#lightChoice.active,#darkChoice.active{background:var(--green3);border-color:var(--green2);color:var(--green);box-shadow:0 0 0 1px var(--green2) inset}
+#saveGentleReminder:disabled{opacity:.65;cursor:wait}
 </style>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -678,7 +697,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  </header>
  <section class="cloud-overview" aria-label="Cloud sync overview">
   <span class="cloud-overview-title">CLOUD & DATA STATUS</span>
-  <div class="cloud-metric"><small>Current version</small><strong>V22.1</strong></div>
+  <div class="cloud-metric"><small>Current version</small><strong>V22.2</strong></div>
   <div class="cloud-metric"><small>Cloud version</small><strong id="cloudVersionValue">Not checked</strong></div>
   <div class="cloud-metric"><small>Last stored</small><strong id="cloudStoredValue">—</strong></div>
   <div class="cloud-metric"><small>Local records</small><strong id="localRecordCount">—</strong></div>
@@ -704,7 +723,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
    <div class="hero-date"><span id="heroWeekday">TODAY</span><strong id="heroDate">—</strong></div>
   </div>
 
-  <div class="dashboard-section-title"><div><span class="eyebrow">THE BIG PICTURE</span><h2>Your year, in motion</h2></div><select id="overviewYear" class="year-select"></select></div>
   <div class="grid stats v3-stats">
    <div class="stat-card stat-forest overview-link" id="overviewTasks" role="button" tabindex="0" aria-label="Open all tasks"><div class="stat-top"><span>Tasks in your orbit</span><span class="stat-symbol">↗</span></div><div class="stat-num" id="statTasks">0</div><div class="stat-foot">All the things you're moving forward</div><div class="stat-accent"></div></div>
    <div class="stat-card stat-sage overview-link" id="overviewWins" role="button" tabindex="0" aria-label="Open completed tasks"><div class="stat-top"><span>Little wins</span><span class="stat-symbol">✳</span></div><div class="stat-num" id="statDone">0</div><div class="stat-foot">Tasks you've brought to completion</div><div class="stat-accent"></div></div>
@@ -714,13 +732,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
   <div class="dashboard-main-grid">
    <div class="dashboard-left">
-    <div class="panel-heading"><div><span class="eyebrow">YOUR YEAR AT A GLANCE</span><h2>12 chapters</h2></div><span class="heading-caption">A little progress, every month.</span></div>
-    <div class="month-grid v3-month-grid" id="monthGrid"></div>
     <div class="focus-card">
      <div class="focus-orb">✦</div><div class="focus-copy"><span class="eyebrow">KEEP YOUR MOMENTUM</span><h3>Your progress is adding up.</h3><p id="progressText">Add your first task to get started.</p></div>
      <div class="focus-meter"><div class="ring" id="progressRing"><span id="progressLabel">0%</span></div><small>COMPLETED</small></div>
     </div>
-    <div class="card myday-overview"><div class="section-head"><div><span class="eyebrow">A SMALL PLAN FOR TODAY</span><h2>My Day</h2><span class="muted" id="todayLabel"></span></div><button class="text-action" data-goto="calendar">View calendar →</button></div><div id="myDayList" class="list"></div></div>
     <div class="card"><div class="section-head"><div><span class="eyebrow">THIS MONTH</span><h2>Monthly priorities</h2></div><button class="btn primary" data-add="priority">＋ Add priority</button></div><div id="priorityList" class="list"></div></div>
    </div>
    <div class="dashboard-right">
@@ -864,8 +879,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <div class="card" style="margin-top:15px"><h2 style="margin-top:0">Using your planner</h2><ul class="muted"><li>Use Quick add to create tasks, events, projects, goals, notes, budget allocations, transactions, accounts and loans.</li><li>Use Calendar for dated events and Tasks for actions you need to complete.</li><li>Planner records are stored in IndexedDB where supported. Export a backup before clearing browser data or changing devices. Budget allocations, transactions, accounts and loans are included. Loan repayments are calculated from their transaction history.</li><li>This is an offline-friendly single-file planner. Local records remain available on this device; when signed in, planner records synchronise to your private Firebase account. Uploaded document files remain on this device and are not included in cloud sync.</li><li>If embedded in Google Sites, keep using the same published embed URL, browser and device. Browser storage may be partitioned or restricted inside embedded pages. Export backups regularly; publishing a new URL or clearing site data may make the old local records unavailable.</li></ul></div>
  </section>
  <section class="page" id="updates">
+  <article class="update-entry"><h3>V22.2 · Overview, budget & settings fixes</h3><ul><li>Removed the “Your year at a glance” month grid and the “My Day” panel from Overview.</li><li>Completed tasks no longer appear in Planning Studio → Priority board.</li><li>Budget amount fields now accept decimal values such as RM 9.50.</li><li>Budget cards, charts and hero styling now follow the selected planner colour theme.</li><li>Gentle reminder saving now updates the Overview preview immediately and reports save failures clearly.</li><li>Appearance controls now keep their selected state in sync and persist the chosen palette and light/dark mode.</li></ul></article>
+
   <div class="card"><div class="eyebrow">RELEASE NOTES</div><h2 style="font:500 27px Georgia,serif;margin:7px 0">What's new in Yearly Planner</h2><p class="muted">A record of improvements included in this release.</p>
-   <article class="update-entry"><h3>V22.1 — Workspace experience overhaul</h3><p>Current release · 3 December 2026</p><ul><li>Rebuilt the visual hierarchy with a full-width, labelled navigation rail, clearer page headers and more consistent spacing.</li><li>Added a collapsible desktop/tablet navigation rail with its state remembered on this device.</li><li>Introduced a Ctrl/⌘ + K command palette for instant navigation and quick creation without hunting through menus.</li><li>Improved touch targets, keyboard focus, hover feedback, motion preferences and mobile navigation usability.</li><li>Refined cards, forms, tables, calendar cells, task cards and dashboard panels into a more cohesive productivity workspace.</li><li>Kept the lavender-and-lime gamified identity, existing data model, local storage and cloud integration.</li></ul></article><article class="update-entry"><h3>V22 — Gamified lavender workspace & visible task updates</h3><p>Current release · 3 December 2026</p><ul><li>Reworked the overall interface using the supplied lavender dashboard references, with soft purple surfaces, rounded panels and lime progress accents.</li><li>Added a planner XP and level system: completed tasks earn 50 XP, completed projects 150 XP and completed goals 200 XP. XP is calculated from existing records and does not alter your stored data.</li><li>Added five achievements: First Step, Momentum, Task Tamer, Project Finisher and Goal Getter.</li><li>Task cards now show the latest progress note, current status and last updated timestamp without opening the task history.</li><li>Task status changes now refresh the task list and dashboard immediately after saving.</li></ul></article><article class="update-entry"><h3>V21 — Refined workspace, calendar overview & task views</h3><p>Previous release · 3 December 2026</p><ul><li>Added seven coordinated colour palettes with light and dark variants, while retaining the green-and-brown identity as the default.</li><li>Click any calendar date to open a clean daily overview of tasks, events and programmes, with quick-add actions.</li><li>Added card and list task views, quick completion controls and a separate collapsed Completed group.</li><li>Refined spacing, cards, buttons and responsive layouts for a calmer native-app feel across phone, tablet and desktop.</li><li>Kept the existing unified Quick add workflow and extended date-aware entry from the calendar.</li></ul></article><article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
+   <article class="update-entry"><h3>V22.2 — Workspace experience overhaul</h3><p>Current release · 3 December 2026</p><ul><li>Rebuilt the visual hierarchy with a full-width, labelled navigation rail, clearer page headers and more consistent spacing.</li><li>Added a collapsible desktop/tablet navigation rail with its state remembered on this device.</li><li>Introduced a Ctrl/⌘ + K command palette for instant navigation and quick creation without hunting through menus.</li><li>Improved touch targets, keyboard focus, hover feedback, motion preferences and mobile navigation usability.</li><li>Refined cards, forms, tables, calendar cells, task cards and dashboard panels into a more cohesive productivity workspace.</li><li>Kept the lavender-and-lime gamified identity, existing data model, local storage and cloud integration.</li></ul></article><article class="update-entry"><h3>V22 — Gamified lavender workspace & visible task updates</h3><p>Current release · 3 December 2026</p><ul><li>Reworked the overall interface using the supplied lavender dashboard references, with soft purple surfaces, rounded panels and lime progress accents.</li><li>Added a planner XP and level system: completed tasks earn 50 XP, completed projects 150 XP and completed goals 200 XP. XP is calculated from existing records and does not alter your stored data.</li><li>Added five achievements: First Step, Momentum, Task Tamer, Project Finisher and Goal Getter.</li><li>Task cards now show the latest progress note, current status and last updated timestamp without opening the task history.</li><li>Task status changes now refresh the task list and dashboard immediately after saving.</li></ul></article><article class="update-entry"><h3>V21 — Refined workspace, calendar overview & task views</h3><p>Previous release · 3 December 2026</p><ul><li>Added seven coordinated colour palettes with light and dark variants, while retaining the green-and-brown identity as the default.</li><li>Click any calendar date to open a clean daily overview of tasks, events and programmes, with quick-add actions.</li><li>Added card and list task views, quick completion controls and a separate collapsed Completed group.</li><li>Refined spacing, cards, buttons and responsive layouts for a calmer native-app feel across phone, tablet and desktop.</li><li>Kept the existing unified Quick add workflow and extended date-aware entry from the calendar.</li></ul></article><article class="update-entry"><h3>V20 — Cloud sync, mobile parity & safer backups</h3><p>Current release · 3 December 2026</p><ul>
     <li>Expanded Android navigation to include every main desktop section, including Planning Studio, Settings & Backup and Updates.</li>
     <li>Added a cloud overview showing the current app version, stored cloud version, last stored time, and local versus cloud record totals.</li>
     <li>Added manual Sync Now and Refresh Status actions alongside automatic cloud sync after local saves.</li>
@@ -910,7 +927,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const STORE='yearlyPlannerTablet_v1';
-const APP_VERSION='V22.1';
+const APP_VERSION='V22.2';
 const EMPTY_DATA=()=>({tasks:[],events:[],projects:[],goals:[],notes:[],priorities:[],expenses:[],transactions:[],accounts:[],loans:[],plannerSheets:[],preferences:{gentleReminder:'Progress is built in the small things you do consistently.'}});
 let data=load(), currentPage='dashboard', calendarDate=new Date(), editing=null, formType=null;
 ['priorities','expenses','transactions','accounts','loans','plannerSheets'].forEach(k=>{if(!Array.isArray(data[k]))data[k]=[]});
@@ -1054,9 +1071,22 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dateFmt(d){if(!d)return 'No date';return new Date(d+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
 function toast(t){let el=$('#toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2200)}
-function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem('ypTheme',t);$('#themeBtn').textContent=t==='dark'?'☀ Light':'☾ Dark'}
-function setPalette(p){document.documentElement.dataset.palette=p;localStorage.setItem('ypPalette',p);$$('.palette-choice').forEach(b=>b.classList.toggle('active',b.dataset.palette===p))}
-function navigate(page){currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let names={dashboard:['Your year at a glance','A calm space to plan, focus and follow through.'],calendar:['Calendar','See your commitments across the year.'],plannerStudio:['Planning Studio','Daily, weekly, monthly and time-based planning sheets.'],tasks:['Tasks','Turn plans into clear next actions.'],projects:['Projects','Keep related work organised in one place.'],goals:['Annual goals','Give your year direction and measure progress.'],notes:['Notes & ideas','Keep useful thoughts close at hand.'],budget:['Budget','Track accounts, loans, cash flow, allocations and balances.'],documents:['Document Library',''],reports:['Reports & Analytics','Review progress and export records.'],settings:['Settings & backup','Customise your planner and protect your data.'],updates:['Updates','See what has changed in Yearly Planner.']};$('#pageTitle').textContent=names[page][0];$('#pageSubtitle').textContent=names[page][1];}
+function setTheme(t){
+ t=t==='dark'?'dark':'light';
+ document.documentElement.dataset.theme=t;
+ try{localStorage.setItem('ypTheme',t)}catch(e){console.warn('Theme preference could not be stored',e)}
+ const toggle=$('#themeBtn');if(toggle)toggle.textContent=t==='dark'?'☀ Light':'☾ Dark';
+ $('#lightChoice')?.classList.toggle('active',t==='light');
+ $('#darkChoice')?.classList.toggle('active',t==='dark');
+}
+function setPalette(p){
+ const allowed=['sage','forest','olive','ocean','lavender','terracotta','slate'];
+ p=allowed.includes(p)?p:'sage';
+ document.documentElement.dataset.palette=p;
+ try{localStorage.setItem('ypPalette',p)}catch(e){console.warn('Palette preference could not be stored',e)}
+ $$('.palette-choice').forEach(b=>{const active=b.dataset.palette===p;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+}
+function navigate(page){currentPage=page;$$('.page').forEach(p=>p.classList.toggle('active',p.id===page));$$('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));let names={dashboard:['Overview','A calm space to plan, focus and follow through.'],calendar:['Calendar','See your commitments across the year.'],plannerStudio:['Planning Studio','Daily, weekly, monthly and time-based planning sheets.'],tasks:['Tasks','Turn plans into clear next actions.'],projects:['Projects','Keep related work organised in one place.'],goals:['Annual goals','Give your year direction and measure progress.'],notes:['Notes & ideas','Keep useful thoughts close at hand.'],budget:['Budget','Track accounts, loans, cash flow, allocations and balances.'],documents:['Document Library',''],reports:['Reports & Analytics','Review progress and export records.'],settings:['Settings & backup','Customise your planner and protect your data.'],updates:['Updates','See what has changed in Yearly Planner.']};$('#pageTitle').textContent=names[page][0];$('#pageSubtitle').textContent=names[page][1];}
 $$('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.goto)));
 function activateOverviewCard(el,action){
@@ -1069,22 +1099,22 @@ activateOverviewCard($('#overviewTasks'),()=>{navigate('tasks');$('#taskFilter')
 activateOverviewCard($('#overviewWins'),()=>{navigate('tasks');$('#taskFilter').value='Completed';renderTasks()});
 activateOverviewCard($('#overviewProjects'),()=>navigate('projects'));
 activateOverviewCard($('#overviewComing'),()=>navigate('calendar'));
-$('#monthGrid').addEventListener('click',e=>{
- const button=e.target.closest('[data-month]');if(!button)return;
- const year=Number($('#overviewYear').value)||new Date().getFullYear();
- calendarDate=new Date(year,Number(button.dataset.month),1);
- navigate('calendar');renderCalendar();
-});
 $('#saveGentleReminder')?.addEventListener('click',async()=>{
  const value=$('#gentleReminderInput').value.trim();
- if(!value){toast('Please enter a reminder first');return}
+ if(!value){toast('Please enter a reminder first');$('#gentleReminderInput').focus();return}
  data.preferences=data.preferences||{};
  data.preferences.gentleReminder=value;
- const ok=await save();
- if(ok)toast('Gentle reminder updated');
+ if($('#gentleReminderText'))$('#gentleReminderText').textContent=value;
+ const btn=$('#saveGentleReminder');btn.disabled=true;btn.textContent='Saving…';
+ try{
+  const ok=await save();
+  if(ok){if($('#gentleReminderText'))$('#gentleReminderText').textContent=value;toast('Gentle reminder saved');}
+  else toast('Reminder could not be saved. Check Storage Health and try again.');
+ }catch(err){console.error('Gentle reminder save failed',err);toast('Reminder could not be saved. Please try again.');}
+ finally{btn.disabled=false;btn.textContent='Save reminder';}
 });
 
-function field(label,name,type='text',value='',opts=[]){let html=`<div class="field ${name==='description'?'full':''}"><label>${label}</label>`;if(type==='select')html+=`<select name="${name}">${opts.map(o=>`<option ${o===value?'selected':''}>${esc(o)}</option>`).join('')}</select>`;else if(type==='textarea')html+=`<textarea name="${name}" placeholder="${label}">${esc(value)}</textarea>`;else html+=`<input name="${name}" type="${type}" value="${esc(value)}" placeholder="${label}" ${type==='number'?'min="0"':''}>`;return html+'</div>'}
+function field(label,name,type='text',value='',opts=[]){let html=`<div class="field ${name==='description'?'full':''}"><label>${label}</label>`;if(type==='select')html+=`<select name="${name}">${opts.map(o=>`<option ${o===value?'selected':''}>${esc(o)}</option>`).join('')}</select>`;else if(type==='textarea')html+=`<textarea name="${name}" placeholder="${label}">${esc(value)}</textarea>`;else html+=`<input name="${name}" type="${type}" value="${esc(value)}" placeholder="${label}" ${type==='number'?'min="0" step="0.01" inputmode="decimal"':''}>`;return html+'</div>'}
 const schemas={
  task:{title:'Task',fields:[['Task title','title'],['Due date','date','date'],['Priority','priority','select','Medium',['Low','Medium','High','Critical']],['Status','status','select','Not Started',['Not Started','In Progress','On Hold','Completed','Dropped']],['Category','category','select','General',['Work','Personal','Admin','Finance','Health','Study','General','Other']],['Related project','projectId','select','',''],['Description (optional)','description','textarea']]},
  event:{title:'Calendar item',fields:[['Title','title'],['Date','date','date'],['Type','eventType','select','Event',['Meeting','Event','Reminder','Deadline','Personal']],['Start time','time','time'],['End time','endTime','time'],['Location','location'],['Notes','description','textarea']]},
@@ -1191,9 +1221,7 @@ function renderDashboard(){const heroNow=new Date();
  const game=document.getElementById('plannerGamePanel');
  if(game)game.innerHTML=`<div class="game-head"><div><span class="game-kicker">YOUR PLANNER JOURNEY</span><h2>Level ${level} · Momentum Builder</h2><p>${xp} XP earned · ${500-levelXp} XP to next level</p></div><div class="game-level-orb">${level}</div></div><div class="game-xp-track"><i style="width:${levelPct}%"></i></div><div class="game-xp-label"><span>${levelXp} / 500 XP</span><b>${levelPct}%</b></div><div class="game-achievements"><div class="achievement-title">Achievements <span>${badges.filter(b=>b.ok).length}/${badges.length} unlocked</span></div><div class="achievement-row">${badges.map(b=>`<div class="achievement ${b.ok?'unlocked':'locked'}"><span>${b.icon}</span><b>${b.name}</b><small>${b.desc}</small>${b.ok?'<em>UNLOCKED</em>':'<em>LOCKED</em>'}</div>`).join('')}</div></div>`;
 if($('#heroWeekday'))$('#heroWeekday').textContent=heroNow.toLocaleDateString(undefined,{weekday:'long'}).toUpperCase();if($('#heroDate'))$('#heroDate').textContent=heroNow.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});let tasks=data.tasks,done=tasks.filter(t=>t.status==='Completed').length;$('#statTasks').textContent=tasks.length;$('#statDone').textContent=done;$('#statProjects').textContent=data.projects.filter(p=>p.status!=='Completed').length;let now=new Date(),end=new Date(now);end.setDate(end.getDate()+30);$('#statEvents').textContent=data.events.filter(e=>e.date&&new Date(e.date+'T23:59:59')>=now&&new Date(e.date+'T00:00:00')<=end).length;let pct=tasks.length?Math.round(done/tasks.length*100):0;$('#progressLabel').textContent=pct+'%';if($('#overallProgress'))$('#overallProgress').style.width=pct+'%';if($('#progressRing'))$('#progressRing').style.background=`conic-gradient(var(--green2) ${pct}%, var(--surface2) 0)`;$('#progressText').textContent=tasks.length?`${done} of ${tasks.length} tasks completed.`:'Add your first task to get started.';
-let year=Number($('#overviewYear').value)||now.getFullYear();$('#monthGrid').innerHTML=Array.from({length:12},(_,i)=>{let count=data.events.filter(e=>e.date&&new Date(e.date+'T00:00:00').getFullYear()===year&&new Date(e.date+'T00:00:00').getMonth()===i).length;let taskCount=data.tasks.filter(t=>t.date&&new Date(t.date+'T00:00:00').getFullYear()===year&&new Date(t.date+'T00:00:00').getMonth()===i&&t.status!=='Completed').length;return `<button type="button" class="month month-link" data-month="${i}" aria-label="Open ${new Date(year,i,1).toLocaleDateString(undefined,{month:'long'})} calendar"><strong>${new Date(year,i,1).toLocaleDateString(undefined,{month:'long'})}</strong><small>◦ ${count} events</small><small>✓ ${taskCount} open tasks</small></button>`}).join('');
-let upcoming=data.events.filter(e=>e.date&&e.date>=now.toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);$('#upcomingList').innerHTML=upcoming.length?upcoming.map(e=>`<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${dateFmt(e.date)} ${e.time?'· '+esc(e.time):''}</div></div></div>`).join(''):'<div class="empty">No upcoming events yet.</div>'}
-const reminder=data.preferences?.gentleReminder||'Progress is built in the small things you do consistently.';if($('#gentleReminderText'))$('#gentleReminderText').textContent=reminder;if($('#gentleReminderInput')&&document.activeElement!==$('#gentleReminderInput'))$('#gentleReminderInput').value=reminder;
+let upcoming=data.events.filter(e=>e.date&&e.date>=now.toISOString().slice(0,10)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);$('#upcomingList').innerHTML=upcoming.length?upcoming.map(e=>`<div class="item"><span class="dot"></span><div class="item-main"><div class="item-title">${esc(e.title)}</div><div class="item-meta">${dateFmt(e.date)} ${e.time?'· '+esc(e.time):''}</div></div></div>`).join(''):'<div class="empty">No upcoming events yet.</div>';const reminder=data.preferences?.gentleReminder||'Progress is built in the small things you do consistently.';if($('#gentleReminderText'))$('#gentleReminderText').textContent=reminder;if($('#gentleReminderInput')&&document.activeElement!==$('#gentleReminderInput'))$('#gentleReminderInput').value=reminder;}
 function statusStamp(ts){
  if(!ts)return 'No status changes recorded yet';
  const d=new Date(ts);return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+' · '+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
@@ -1698,9 +1726,9 @@ function renderPlannerStudio(){
   $('#studioListTitle').textContent='Day schedule';let date=$('#studioDate')?.value||studioToday();host.innerHTML=`<div class="card full"><div class="field"><label>Choose day</label><input id="scheduleDate" type="date" value="${date}" onchange="renderTimeDay(this.value)"></div><div id="timeDayBoard"></div></div>`;renderTimeDay(date);return;
  }
  if(studioViewMode==='todo'){
-  const todo=data.tasks.filter(x=>x.date&&studioInPeriod(x.date,period)).slice().sort((a,b)=>(Number.isFinite(a.rank)?a.rank:999999)-(Number.isFinite(b.rank)?b.rank:999999)||(a.date||'').localeCompare(b.date||''));
-  $('#studioListTitle').textContent='To Do · arrange by importance';$('#studioCount').textContent=todo.length+' tasks';
-  host.innerHTML=`<div class="card full"><p class="muted">Move tasks up or down to set your own order. Your changes are saved automatically.</p>${todo.map((x,i)=>`<div class="priority-row"><span class="priority-rank">${i+1}</span><div><b>${esc(x.title)}</b><div class="muted">${esc(x.date)} · ${esc(x.priority||'Medium')} · ${esc(x.status||'Not Started')}</div></div><span class="badge">${esc(x.priority||'Medium')}</span><div class="priority-controls"><button class="icon-btn" aria-label="Move up" title="Move up" ${i===0?'disabled':''} onclick="moveTodo('${x.id}',-1)">↑</button><button class="icon-btn" aria-label="Move down" title="Move down" ${i===todo.length-1?'disabled':''} onclick="moveTodo('${x.id}',1)">↓</button></div></div>`).join('')||'<div class="studio-empty">No tasks in this period. Add a task to start your priority list.</div>'}</div>`;return;
+  const todo=data.tasks.filter(x=>x.status!=='Completed'&&x.date&&studioInPeriod(x.date,period)).slice().sort((a,b)=>(Number.isFinite(a.rank)?a.rank:999999)-(Number.isFinite(b.rank)?b.rank:999999)||(a.date||'').localeCompare(b.date||''));
+  $('#studioListTitle').textContent='To Do · arrange by importance';$('#studioCount').textContent=todo.length+' active tasks';
+  host.innerHTML=`<div class="card full"><p class="muted">Completed tasks are automatically removed from this board. Move active tasks up or down to set your own order. Your changes are saved automatically.</p>${todo.map((x,i)=>`<div class="priority-row"><span class="priority-rank">${i+1}</span><div><b>${esc(x.title)}</b><div class="muted">${esc(x.date)} · ${esc(x.priority||'Medium')} · ${esc(x.status||'Not Started')}</div></div><span class="badge">${esc(x.priority||'Medium')}</span><div class="priority-controls"><button class="icon-btn" aria-label="Move up" title="Move up" ${i===0?'disabled':''} onclick="moveTodo('${x.id}',-1)">↑</button><button class="icon-btn" aria-label="Move down" title="Move down" ${i===todo.length-1?'disabled':''} onclick="moveTodo('${x.id}',1)">↓</button></div></div>`).join('')||'<div class="studio-empty">No tasks in this period. Add a task to start your priority list.</div>'}</div>`;return;
  }
  const sheets=(data.plannerSheets||[]).filter(x=>studioInPeriod(x.date,period));$('#studioListTitle').textContent='Your plans';$('#studioCount').textContent=sheets.length+' plans';
  host.innerHTML=sheets.map(x=>`<div class="card studio-sheet"><div class="sheet-type">${esc(x.type)}</div><h3>${esc(x.title)}</h3><p class="muted">${esc(x.date||'')}</p>${x.focus?`<div class="preview-focus"><b>Focus</b>${esc(x.focus)}</div>`:''}<p>${esc(x.content||'')}</p><div class="sheet-actions"><button class="icon-btn" onclick="editPlannerSheet('${x.id}')">Edit</button><button class="icon-btn" onclick="deletePlannerSheet('${x.id}')">Delete</button></div></div>`).join('')||'<div class="studio-empty full">No plans saved yet.</div>';
@@ -1751,9 +1779,8 @@ $('#studioPeriod')?.addEventListener('change',renderPlannerStudio);
 function renderAll(){renderDashboard();renderTasks();renderProjects();renderGoals();renderNotes();renderCalendar();renderBudget();renderReports();renderPlannerStudio();const count=['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans','plannerSheets'].reduce((n,k)=>n+(Array.isArray(data[k])?data[k].length:0),0);const el=$('#localRecordCount');if(el)el.textContent=String(count)}
 $('#taskSearch').addEventListener('input',renderTasks);$('#taskFilter').addEventListener('change',renderTasks);$('#taskSort').addEventListener('change',renderTasks);
 $('#prevMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar()};
-let yr=$('#overviewYear');for(let y=new Date().getFullYear()-2;y<=new Date().getFullYear()+5;y++)yr.add(new Option(y,y));yr.value=new Date().getFullYear();yr.onchange=renderDashboard;
 const savedTheme=localStorage.getItem('ypTheme')||'light';setTheme(savedTheme);setPalette(localStorage.getItem('ypPalette')||'sage');taskViewMode=localStorage.getItem('ypTaskView')||'cards';$$('[data-task-view]').forEach(b=>b.addEventListener('click',()=>{taskViewMode=b.dataset.taskView;localStorage.setItem('ypTaskView',taskViewMode);renderTasks()}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDayOverview()});$('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');$('#lightChoice').onclick=()=>setTheme('light');$('#darkChoice').onclick=()=>setTheme('dark');$$('.palette-choice').forEach(b=>b.onclick=()=>setPalette(b.dataset.palette));$('#checkStorageBtn').onclick=updateStorageInfo;
-$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:21,appVersion:'V21',exported:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearly-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({version:22,appVersion:'V22.2',exported:new Date().toISOString(),data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yearly-planner-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
 $('#importFile').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
  const keys=['tasks','events','projects','goals','notes','priorities','expenses','transactions','accounts','loans','plannerSheets'];
@@ -1829,7 +1856,7 @@ setTheme(localStorage.getItem('ypTheme')||'light');setPalette(localStorage.getIt
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updateStorageInfo()});
 
 
-// V22.1 workspace navigation, command palette and remembered sidebar state.
+// V22.2 workspace navigation, command palette and remembered sidebar state.
 (()=>{
  const app=document.querySelector('.app'),toggle=document.getElementById('workspaceToggle');
  if(!app)return;
@@ -1887,7 +1914,7 @@ function setCloudStatus(message, kind = "") {
 }
 window.firebaseCloudSetStatus = setCloudStatus;
 window.firebaseCloudUser = null;
-window.firebaseCloudLocalVersion = "V21";
+window.firebaseCloudLocalVersion = "V22.2";
 
 function plannerDoc(uid) {
   return doc(db, "users", uid, "planner", "main");
@@ -1963,14 +1990,14 @@ window.firebaseCloudSave = async (snapshot) => {
     await setDoc(ref, {
       data: payload,
       schemaVersion: 1,
-      appVersion: "V21",
+      appVersion: "V22.2",
       revision,
       recordCount: recordCount(payload),
       clientUpdatedAt: storedAt,
       updatedAt: serverTimestamp()
     });
     setCloudStatus("Cloud synced · " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}), "ok");
-    updateCloudOverview({cloudVersion:`V21 · r${revision}`,updatedAt:storedAt,cloudCount:recordCount(payload),localCount:recordCount(payload),compare:"Local and cloud record counts match"});
+    updateCloudOverview({cloudVersion:`V22.2 · r${revision}`,updatedAt:storedAt,cloudCount:recordCount(payload),localCount:recordCount(payload),compare:"Local and cloud record counts match"});
   });
   return cloudWriteQueue;
 };
